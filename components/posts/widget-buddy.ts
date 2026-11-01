@@ -364,6 +364,8 @@ export class BuddyLogsWidget extends widgetSelf.FileListWidget!
 						&& (f.path.endsWith('.xml') || f.path.endsWith('.log'))
 					)
 					{
+						// TODO: check if already in database
+
 						const contents = await (await (f.contents as FileSystemFileHandle).getFile()).arrayBuffer();
 						const name = f.path.split('/').pop() ?? f.path;
 						const session = BuddyUtilities.parseAndRenderLog(f.path, new TextDecoder().decode(contents));

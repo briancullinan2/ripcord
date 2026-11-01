@@ -260,8 +260,13 @@ export class FileListWidget extends filelistSelf.SingletonSidebarWidget implemen
 		const baseDir = relativeSegments?.join('/') ?? this.handle.name;
 		const basePath = folderId && this.loadedDatabases[folderId]
 			? this.loadedDatabases[folderId].path : baseDir;
+		const pathKey = database
+			+ (relativeSegments && relativeSegments.length > 0
+				? '/' + relativeSegments.join('/') : '');
 
-		if(!this.loadedDatabases[database] && filelistSelf.filesRepo)
+		if((!this.loadedDatabases[pathKey]
+			|| this.loadedDatabases[pathKey].children?.[0]?.id.includes('loading'))
+			&& filelistSelf.filesRepo)
 		{
 			const targetDirHandle = relativeSegments
 				? await filelistSelf.resolveDirectoryHandle?.(this.handle, relativeSegments)
@@ -270,6 +275,10 @@ export class FileListWidget extends filelistSelf.SingletonSidebarWidget implemen
 			const localEntries = await listDirectory(targetDirHandle, baseDir);
 
 			filelistSelf.filesRepo[this.selector] = localEntries;
+			if(!filelistSelf.filesRepo[pathKey])
+			{
+				filelistSelf.filesRepo[pathKey] = {};
+			}
 			if(!filelistSelf.filesRepo[database])
 			{
 				filelistSelf.filesRepo[database] = {};
@@ -291,9 +300,9 @@ export class FileListWidget extends filelistSelf.SingletonSidebarWidget implemen
 			return nodes;
 		}
 
-		if(filelistSelf.filesRepo?.[database])
+		if(filelistSelf.filesRepo?.[pathKey])
 		{
-			return filelistSelf.convertFlatToNested?.(Object.values(filelistSelf.filesRepo[database]));
+			return filelistSelf.convertFlatToNested?.(Object.values(filelistSelf.filesRepo[pathKey]));
 		}
 	}
 

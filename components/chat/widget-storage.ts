@@ -323,6 +323,7 @@ export class ChatStorageEngine
 	}
 }
 
+
 const defaultStores: SchemaStoreConfig[] = [
 	{
 		key: ChatStorageEngine.META_STORE,
