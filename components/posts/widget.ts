@@ -84,6 +84,25 @@ export class PostsWidget extends widgetSelf.WithChangingWidget<PostsWidget, Budd
 	}
 
 
+	static openFileInNewTab(fileId: string, fileName: string, fileContent: string | ArrayBuffer | Uint8Array)
+	{
+		for(const w of widgetSelf.mainDock?.widgets() ?? [])
+		{
+			if(w.constructor.name === 'PostsWidget'
+				&& 'openFileInNewTab' in w.constructor
+				&& typeof w.constructor.openFileInNewTab === 'function')
+			{
+				(w as PostsWidget).currentSession = BuddyUtilities.parseAndRenderLog(
+					fileName,
+					typeof fileContent === 'string'
+						? fileContent : new TextDecoder().decode(fileContent));
+				(w as PostsWidget).filterAndRender();
+			}
+			break;
+		}
+	}
+
+
 	protected filterAndRender(): void
 	{
 		if(!this.currentSession)

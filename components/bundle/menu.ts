@@ -204,7 +204,7 @@ menuSelf.TERMINAL_REGISTRY = TERMINAL_REGISTRY;
 
 export async function triggerPanelRoute(panelId: string, mainDock: DockPanel, noHide: boolean = false): Promise<void>
 {
-	const route = MODULE_REGISTRY[panelId];
+	const route = MODULE_REGISTRY[panelId] ?? TOOLS_REGISTRY[panelId];
 	/*TODO: this applied only to file open
 	if(panelId === 'viewport-frame')
 	{
@@ -216,7 +216,7 @@ export async function triggerPanelRoute(panelId: string, mainDock: DockPanel, no
 	}*/
 	if(!route || !route.url)
 	{
-		console.log('Panel route not found: ' + panelId);
+		console.error('Panel route not found: ' + panelId);
 		return; // Skip routes without code targets (like collapse)
 	}
 

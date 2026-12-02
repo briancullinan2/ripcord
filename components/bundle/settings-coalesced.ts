@@ -22,20 +22,19 @@ export const IMPORT_SETTINGS: Record<string, Record<string, SettingConfig>> = {
         "repositoriesList": {
             "key": "repositories",
             "default": [
-                "Quake3e",
-                "baseq3a"
+                "ripcord"
             ],
             "type": "csv",
             "description": "Comma/semicolon-separated list of target GitHub repository names available for compilation selection."
         },
         "defaultRepository": {
             "key": "default_repository",
-            "default": "briancullinan2/Quake3e",
+            "default": "briancullinan2/ripcord",
             "description": "The fallback or preferred primary repository string formatted as \"owner/repo\" used when loading the workspace workspace initial state."
         },
         "engineRepository": {
             "key": "engine_repository",
-            "default": "briancullinan2/Quake3e",
+            "default": "briancullinan2/ripcord",
             "description": "The specific Git repository designated for compiling the core Quake 3 WebAssembly engine architecture."
         },
         "gameRepository": {
@@ -60,7 +59,7 @@ export const IMPORT_SETTINGS: Record<string, Record<string, SettingConfig>> = {
         },
         "rendererRepository": {
             "key": "renderer_repository",
-            "default": "briancullinan2/Quake3e",
+            "default": "briancullinan2/ripcord",
             "description": "Repository handling the graphical subsystems and pipeline routines tasked with translating engine calculations to browser contexts."
         },
         "environmentRepository": {

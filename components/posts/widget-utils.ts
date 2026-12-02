@@ -36,7 +36,7 @@ export class BuddyUtilities
 	/**
 	 * Increments the IndexedDB version dynamically to create dedicated thread stores on demand.
 	 */
-	public static async ensureThreadStore(threadId: string, dbName: string): Promise<void>
+	public static async ensureThreadStore(threadId: string | undefined = undefined, dbName: string): Promise<void>
 	{
 		if(this.db && this.db.objectStoreNames.contains(BuddyUtilities.MESSAGE_STORE)
 			&& this.db.objectStoreNames.contains(BuddyUtilities.META_STORE))
@@ -87,6 +87,41 @@ export class BuddyUtilities
 			};
 		});
 	}
+
+
+	public static async queryMessages(dbName: string, path: string): Promise<ChatMessage[]>
+	{
+		const db: IDBDatabase | undefined = await new Promise((resolve) =>
+		{
+			const req = indexedDB.open(dbName);
+			req.onsuccess = () => resolve(req.result);
+			req.onerror = () => resolve(undefined);
+		});
+
+		if(!db) return [];
+
+		try
+		{
+			const tx = db.transaction(BuddyUtilities.MESSAGE_STORE, "readonly");
+			const store = tx.objectStore(BuddyUtilities.MESSAGE_STORE);
+			const index = store.index("path");
+
+			return await new Promise((rs, rj) =>
+			{
+				const req = index.getAll(path);
+				req.onsuccess = () => rs(req.result);
+				req.onerror = () =>
+				{
+					console.error(req.error);
+					rj(req.error);
+				};
+			});
+		} finally
+		{
+			db.close();
+		}
+	}
+
 
 
 	public static async saveAllMessages(threadId: string, messages: ChatMessage[], dbName: string): Promise<void>

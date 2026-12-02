@@ -34,6 +34,16 @@ export class BuddyListWidget extends widgetSelf.SidebarChangeWidget<PostsWidget,
 	private _treeContainer: HTMLDivElement;
 	private allNodes?: (BuddyNode | GroupNode)[];
 
+	public get handle(): FileSystemDirectoryHandle | undefined
+	{
+		return this.fileList?.handle;
+	}
+	public get defaultRepository(): string | undefined
+	{
+		return this.fileList?.defaultRepository;
+	}
+
+
 	static EMPTY_TEXT = `
 		<div class="bl-content-container">
 			<div class="bl-dropzone-overlay visible">
@@ -54,6 +64,7 @@ export class BuddyListWidget extends widgetSelf.SidebarChangeWidget<PostsWidget,
 	private fileList?: FileListWidget;
 	private _dropContainer: HTMLDivElement;
 
+
 	constructor(title?: string, options?: IMainpanelOptions<PostsWidget, BuddyNode[]>)
 	{
 		super(BuddyListWidget.name, title ?? 'Buddy List', options);
@@ -61,7 +72,6 @@ export class BuddyListWidget extends widgetSelf.SidebarChangeWidget<PostsWidget,
 		this.title.iconClass = 'bx bx-user';
 		this.title.closable = true;
 
-		// Outer UI setup
 		this.node.innerHTML = BuddyListWidget.EMPTY_TEXT;
 
 		this._dropContainer = this.node.querySelector('.bl-content-container') as HTMLDivElement;
@@ -349,6 +359,8 @@ export class BuddyLogsWidget extends widgetSelf.FileListWidget!
 			return;
 		}
 
+		await BuddyUtilities.ensureThreadStore(undefined, this.defaultRepository);
+
 		const dirs = [this.handle];
 		let current: FileSystemDirectoryHandle | undefined = undefined;
 		while(true)
@@ -370,7 +382,11 @@ export class BuddyLogsWidget extends widgetSelf.FileListWidget!
 						const name = f.path.split('/').pop() ?? f.path;
 						const session = BuddyUtilities.parseAndRenderLog(f.path, new TextDecoder().decode(contents));
 						await BuddyUtilities.saveThreadMeta(session, this.defaultRepository);
-						await BuddyUtilities.saveAllMessages(name, session.messages, this.defaultRepository);
+						const messages = await BuddyUtilities.queryMessages(this.defaultRepository, name);
+						if(messages.length !== session.messages.length)
+						{
+							await BuddyUtilities.saveAllMessages(name, session.messages, this.defaultRepository);
+						}
 					}
 					else if((f.mode >> 12) & (widgetSelf.FS_DIR ?? (0o040000 | 0o755))
 						&& f.contents instanceof FileSystemDirectoryHandle

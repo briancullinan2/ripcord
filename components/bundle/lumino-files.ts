@@ -599,6 +599,7 @@ export class FileManager
 		return null;
 	}
 
+	static hasSequentialBinaryRegex = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]{3,}/;
 
 	/**
 	 * PHASE 3: Payload Processing Engine
@@ -623,7 +624,7 @@ export class FileManager
 		{
 			//TODO: await openMap(content, filePath, sampleBytes);
 			outputString = luminoSelf.hexDump(sampleBytes, content, filePath);
-		} else if(luminoSelf.hasSequentialBinaryRegex.test(sampleStr))
+		} else if(FileManager.hasSequentialBinaryRegex.test(sampleStr))
 		{
 			outputString = luminoSelf.hexDump(sampleBytes, content, filePath);
 		} else
@@ -663,6 +664,10 @@ export class FileManager
 		{
 			await triggerPanelRoute('paint', luminoSelf.mainDock);
 		}
+		else if(filePath.includes('Query') && (filePath.endsWith('.xml') || filePath.endsWith('.log')))
+		{
+			await triggerPanelRoute('posts', luminoSelf.mainDock);
+		}
 		else
 		{
 			await triggerPanelRoute('editor', luminoSelf.mainDock);
@@ -677,10 +682,25 @@ export class FileManager
 	{
 		const viewportWrapper = document.getElementById('viewport-frame');
 
-		if(typeof luminoSelf.AceEditorWidget !== 'undefined')
+		if(filePath.includes('Query') && (filePath.endsWith('.xml') || filePath.endsWith('.log')))
+		{
+			for(const w of Array.from(luminoSelf.mainDock?.widgets() ?? []))
+			{
+				if(w.constructor.name === 'PostsWidget'
+					&& 'openFileInNewTab' in w.constructor
+					&& typeof w.constructor.openFileInNewTab === 'function')
+				{
+					w.constructor.openFileInNewTab(filePath, filePath, payload.outputString);
+				}
+				break;
+			}
+		}
+		else if(typeof luminoSelf.AceEditorWidget !== 'undefined')
 		{
 			luminoSelf.AceEditorWidget.openFileInNewTab(filePath, filePath, payload.outputString);
 		}
+
+
 	}
 }
 

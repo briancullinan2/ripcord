@@ -30,7 +30,7 @@ export class FileListWidget extends filelistSelf.SingletonSidebarWidget implemen
 {
 	protected treeContainerId: string;
 	container?: HTMLDivElement;
-	handle?: FileSystemDirectoryHandle;
+	public handle?: FileSystemDirectoryHandle;
 	private observer!: MutationObserver;
 	protected loadedDatabases: Record<string, NestedTreeNode> = {};
 	protected handleKey?: string;
@@ -292,9 +292,10 @@ export class FileListWidget extends filelistSelf.SingletonSidebarWidget implemen
 				const isDir = n.mode ? (n.mode >> 12) & (filelistSelf.ST_DIR ?? 4) : false;
 				n.children = isDir ? [{ text: 'Loading...', id: `${n.path}/loading`, path: `${n.path}/loading`, status: 0, state: { open: false, expanded: false } } as NestedTreeNode] : null;
 
-				filelistSelf.filesRepo[database][n.path] = filelistSelf.FS.virtual[n.path] = this.loadedDatabases[n.id] = Object.assign(n, {
-					mode: n.mode ?? filelistSelf.FS_FILE ?? (0o100000 | 0o666),
-				});
+				filelistSelf.filesRepo[database][n.path] =
+					filelistSelf.filesRepo[pathKey][n.path] = filelistSelf.FS.virtual[n.path] = this.loadedDatabases[n.id] = Object.assign(n, {
+						mode: n.mode ?? filelistSelf.FS_FILE ?? (0o100000 | 0o666),
+					});
 			}
 
 			return nodes;
@@ -302,7 +303,8 @@ export class FileListWidget extends filelistSelf.SingletonSidebarWidget implemen
 
 		if(filelistSelf.filesRepo?.[pathKey])
 		{
-			return filelistSelf.convertFlatToNested?.(Object.values(filelistSelf.filesRepo[pathKey]));
+			const files = Object.values(filelistSelf.filesRepo[pathKey]);
+			return files.map(f => f as NestedTreeNode);
 		}
 	}
 
@@ -425,7 +427,6 @@ export class FileListWidget extends filelistSelf.SingletonSidebarWidget implemen
 		const database = this.handleKey;
 		const parts = folderId.split('/');
 
-		// Strip the database handle prefix to isolate the relative folder path
 		const relativeSegments = parts.slice(2);
 		const baseDir = relativeSegments.join('/');
 
