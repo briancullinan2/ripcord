@@ -431,23 +431,23 @@ export abstract class WithChangingWidget<TMain extends WithChangingWidget<TMain,
 
 	protected resubscribeSidebar()
 	{
-		this._sidebarWidget?.selectedItem.disconnect(this.subSelected);
-		this._sidebarWidget?.editItem.disconnect(this.subEditing);
-		this._sidebarWidget?.createItem.disconnect(this.subCreated);
-		this._sidebarWidget?.itemsChanged.disconnect(this.subChanged);
-		this._sidebarWidget?.selectedItem.connect(this.subSelected);
-		this._sidebarWidget?.editItem.connect(this.subEditing);
-		this._sidebarWidget?.createItem.connect(this.subCreated);
-		this._sidebarWidget?.itemsChanged.connect(this.subChanged);
+		this._sidebarWidget?.selectedItem?.disconnect(this.subSelected);
+		this._sidebarWidget?.editItem?.disconnect(this.subEditing);
+		this._sidebarWidget?.createItem?.disconnect(this.subCreated);
+		this._sidebarWidget?.itemsChanged?.disconnect(this.subChanged);
+		this._sidebarWidget?.selectedItem?.connect(this.subSelected);
+		this._sidebarWidget?.editItem?.connect(this.subEditing);
+		this._sidebarWidget?.createItem?.connect(this.subCreated);
+		this._sidebarWidget?.itemsChanged?.connect(this.subChanged);
 	}
 
 
 	protected override onBeforeHide(msg: Message): void
 	{
-		this._sidebarWidget?.selectedItem.disconnect(this.subSelected);
-		this._sidebarWidget?.editItem.disconnect(this.subEditing);
-		this._sidebarWidget?.createItem.disconnect(this.subCreated);
-		this._sidebarWidget?.itemsChanged.disconnect(this.subChanged);
+		this._sidebarWidget?.selectedItem?.disconnect(this.subSelected);
+		this._sidebarWidget?.editItem?.disconnect(this.subEditing);
+		this._sidebarWidget?.createItem?.disconnect(this.subCreated);
+		this._sidebarWidget?.itemsChanged?.disconnect(this.subChanged);
 		this._sidebarWidget?.close();
 		super.onBeforeHide(msg);
 	}
@@ -455,10 +455,10 @@ export abstract class WithChangingWidget<TMain extends WithChangingWidget<TMain,
 
 	protected override onBeforeDetach(msg: Message): void
 	{
-		this._sidebarWidget?.selectedItem.disconnect(this.subSelected);
-		this._sidebarWidget?.editItem.disconnect(this.subEditing);
-		this._sidebarWidget?.createItem.disconnect(this.subCreated);
-		this._sidebarWidget?.itemsChanged.disconnect(this.subChanged);
+		this._sidebarWidget?.selectedItem?.disconnect(this.subSelected);
+		this._sidebarWidget?.editItem?.disconnect(this.subEditing);
+		this._sidebarWidget?.createItem?.disconnect(this.subCreated);
+		this._sidebarWidget?.itemsChanged?.disconnect(this.subChanged);
 		this._sidebarWidget?.close();
 		super.onBeforeDetach(msg);
 	}
