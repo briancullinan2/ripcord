@@ -63,12 +63,15 @@ export class BuddyUtilities
 
 				if(!db.objectStoreNames.contains(BuddyUtilities.META_STORE))
 				{
-					db.createObjectStore(BuddyUtilities.META_STORE, { keyPath: 'path' });
+					const store = db.createObjectStore(BuddyUtilities.META_STORE, { keyPath: 'path' });
+					store.createIndex('path', 'path', { unique: false });
 				}
 
 				if(!db.objectStoreNames.contains(BuddyUtilities.MESSAGE_STORE))
 				{
-					db.createObjectStore(BuddyUtilities.MESSAGE_STORE, { keyPath: 'path' });
+					const store = db.createObjectStore(BuddyUtilities.MESSAGE_STORE, { keyPath: 'path' });
+					store.createIndex('path', 'path', { unique: false });
+					store.createIndex('parent', 'parent', { unique: false });
 				}
 			};
 
@@ -104,7 +107,7 @@ export class BuddyUtilities
 		{
 			const tx = db.transaction(BuddyUtilities.MESSAGE_STORE, "readonly");
 			const store = tx.objectStore(BuddyUtilities.MESSAGE_STORE);
-			const index = store.index("path");
+			const index = store.index("parent");
 
 			return await new Promise((rs, rj) =>
 			{

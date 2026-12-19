@@ -691,18 +691,17 @@ export class FileManager
 					&& typeof w.constructor.openFileInNewTab === 'function')
 				{
 					w.constructor.openFileInNewTab(filePath, filePath, payload.outputString);
+					break;
 				}
-				break;
 			}
 		}
 		else if(typeof luminoSelf.AceEditorWidget !== 'undefined')
 		{
 			luminoSelf.AceEditorWidget.openFileInNewTab(filePath, filePath, payload.outputString);
 		}
-
-
 	}
 }
+
 
 luminoSelf.FileManager = FileManager;
 luminoSelf.resolveDirectoryHandle = FileManager.resolveDirectoryHandle;
