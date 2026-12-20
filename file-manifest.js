@@ -150,7 +150,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/ace/mode-antlr_worker.js",
-    "size": 11260
+    "size": 16017
   },
   {
     "path": "/ace/mode-apache_conf.js",
@@ -1138,7 +1138,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/ace/worker-antlr.js",
-    "size": 18438
+    "size": 12010
   },
   {
     "path": "/ace/worker-base.js",
@@ -1182,19 +1182,63 @@ self.__assetsManifest = [
   },
   {
     "path": "/app.bundle.js",
-    "size": 14692498
+    "size": 15231495
   },
   {
     "path": "/babel.min.js",
     "size": 2331591
   },
   {
+    "path": "/components/art/art.css",
+    "size": 1219
+  },
+  {
+    "path": "/components/art/coverflow.css",
+    "size": 6408
+  },
+  {
+    "path": "/components/art/middleware.js",
+    "size": 3394
+  },
+  {
+    "path": "/components/art/pill.css",
+    "size": 4421
+  },
+  {
+    "path": "/components/art/style.css",
+    "size": 1870
+  },
+  {
+    "path": "/components/art/widget-coverflow.ts",
+    "size": 8959
+  },
+  {
+    "path": "/components/art/widget-pill.ts",
+    "size": 12039
+  },
+  {
+    "path": "/components/art/widget-style.ts",
+    "size": 6412
+  },
+  {
+    "path": "/components/art/widget.ts",
+    "size": 18159
+  },
+  {
+    "path": "/components/assets/settings.css",
+    "size": 5135
+  },
+  {
+    "path": "/components/assets/widget-settings.ts",
+    "size": 14584
+  },
+  {
     "path": "/components/bundle/babel-compile.ts",
-    "size": 22630
+    "size": 25871
   },
   {
     "path": "/components/bundle/controls.css",
-    "size": 7366
+    "size": 7982
   },
   {
     "path": "/components/bundle/frame-rater.ts",
@@ -1206,23 +1250,23 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/bundle/github-api.ts",
-    "size": 12492
+    "size": 12826
   },
   {
     "path": "/components/bundle/github-settings.ts",
-    "size": 10024
+    "size": 10014
   },
   {
     "path": "/components/bundle/github-tools.ts",
-    "size": 10590
+    "size": 11567
   },
   {
     "path": "/components/bundle/github-types.ts",
-    "size": 1821
+    "size": 1828
   },
   {
     "path": "/components/bundle/github-worker.ts",
-    "size": 3448
+    "size": 3574
   },
   {
     "path": "/components/bundle/github.d.ts",
@@ -1234,7 +1278,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/bundle/global.ts",
-    "size": 3992
+    "size": 4136
   },
   {
     "path": "/components/bundle/levenshtein.ts",
@@ -1246,7 +1290,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/bundle/local.ts",
-    "size": 16846
+    "size": 17256
   },
   {
     "path": "/components/bundle/logging.d.ts",
@@ -1258,11 +1302,11 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/bundle/lumino-files.ts",
-    "size": 20142
+    "size": 20902
   },
   {
     "path": "/components/bundle/lumino-resize.ts",
-    "size": 27144
+    "size": 28274
   },
   {
     "path": "/components/bundle/lumino-search.ts",
@@ -1270,35 +1314,43 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/bundle/lumino-widget.ts",
-    "size": 12833
+    "size": 13673
   },
   {
     "path": "/components/bundle/lumino.css",
-    "size": 3727
+    "size": 4763
   },
   {
     "path": "/components/bundle/lumino.d.ts",
-    "size": 3105
+    "size": 3739
   },
   {
     "path": "/components/bundle/lumino.ts",
-    "size": 11561
+    "size": 12597
   },
   {
     "path": "/components/bundle/make.d.ts",
-    "size": 4633
+    "size": 4804
   },
   {
     "path": "/components/bundle/menu-app.ts",
-    "size": 19761
+    "size": 4100
+  },
+  {
+    "path": "/components/bundle/menu-edit.ts",
+    "size": 5170
   },
   {
     "path": "/components/bundle/menu-file.ts",
-    "size": 13402
+    "size": 10321
   },
   {
     "path": "/components/bundle/menu-history.ts",
-    "size": 15250
+    "size": 15306
+  },
+  {
+    "path": "/components/bundle/menu-layout.ts",
+    "size": 19554
   },
   {
     "path": "/components/bundle/menu-manager.ts",
@@ -1310,23 +1362,27 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/bundle/menu-script.ts",
-    "size": 4237
+    "size": 4238
   },
   {
     "path": "/components/bundle/menu-settings.ts",
     "size": 13199
   },
   {
+    "path": "/components/bundle/menu-view.ts",
+    "size": 10062
+  },
+  {
     "path": "/components/bundle/menu.css",
-    "size": 1519
+    "size": 1525
   },
   {
     "path": "/components/bundle/menu.d.ts",
-    "size": 4388
+    "size": 5068
   },
   {
     "path": "/components/bundle/menu.ts",
-    "size": 22990
+    "size": 27028
   },
   {
     "path": "/components/bundle/paint.css",
@@ -1334,19 +1390,27 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/bundle/scroll.css",
-    "size": 2059
+    "size": 2057
   },
   {
     "path": "/components/bundle/settings-coalesced.ts",
-    "size": 6785
+    "size": 6904
   },
   {
     "path": "/components/bundle/settings-coalescer.ts",
-    "size": 5170
+    "size": 5257
   },
   {
     "path": "/components/bundle/settings.ts",
-    "size": 12345
+    "size": 13429
+  },
+  {
+    "path": "/components/bundle/splash.css",
+    "size": 3429
+  },
+  {
+    "path": "/components/bundle/splash.ts",
+    "size": 2849
   },
   {
     "path": "/components/bundle/status.css",
@@ -1358,7 +1422,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/bundle/toolbar.css",
-    "size": 3085
+    "size": 3254
   },
   {
     "path": "/components/bundle/tree.css",
@@ -1369,12 +1433,52 @@ self.__assetsManifest = [
     "size": 108
   },
   {
+    "path": "/components/bundle/widget-extensions.ts",
+    "size": 12851
+  },
+  {
+    "path": "/components/bundle/widget-search.ts",
+    "size": 10671
+  },
+  {
     "path": "/components/bundle/worker.d.ts",
     "size": 4423
   },
   {
     "path": "/components/bundle/worker.ts",
-    "size": 7081
+    "size": 8127
+  },
+  {
+    "path": "/components/chat/chat-worker.mjs",
+    "size": 260
+  },
+  {
+    "path": "/components/chat/chat.css",
+    "size": 0
+  },
+  {
+    "path": "/components/chat/mlc.mjs",
+    "size": 6601743
+  },
+  {
+    "path": "/components/chat/widget-message.ts",
+    "size": 14048
+  },
+  {
+    "path": "/components/chat/widget-native.ts",
+    "size": 8458
+  },
+  {
+    "path": "/components/chat/widget-storage.ts",
+    "size": 9163
+  },
+  {
+    "path": "/components/chat/widget-threads.ts",
+    "size": 5457
+  },
+  {
+    "path": "/components/chat/widget.ts",
+    "size": 4380
   },
   {
     "path": "/components/editor/annotations.js",
@@ -1382,11 +1486,11 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/editor/editor.css",
-    "size": 1637
+    "size": 1643
   },
   {
     "path": "/components/editor/events.ts",
-    "size": 13403
+    "size": 13854
   },
   {
     "path": "/components/editor/widget-menu.ts",
@@ -1394,19 +1498,19 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/editor/widget-modes.ts",
-    "size": 5524
+    "size": 5733
   },
   {
     "path": "/components/editor/widget-settings.ts",
-    "size": 2470
+    "size": 2576
   },
   {
     "path": "/components/editor/widget.d.ts",
-    "size": 1075
+    "size": 1755
   },
   {
     "path": "/components/editor/widget.ts",
-    "size": 17123
+    "size": 17125
   },
   {
     "path": "/components/filelist/jszip.min.js",
@@ -1414,15 +1518,15 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/filelist/save-dialog.css",
-    "size": 5855
+    "size": 6235
   },
   {
     "path": "/components/filelist/save-dialog.ts",
-    "size": 11266
+    "size": 11682
   },
   {
     "path": "/components/filelist/search.css",
-    "size": 1944
+    "size": 2002
   },
   {
     "path": "/components/filelist/tree.css",
@@ -1450,31 +1554,55 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/filelist/widget-assets.ts",
-    "size": 7437
+    "size": 5988
   },
   {
     "path": "/components/filelist/widget-database.ts",
-    "size": 8254
+    "size": 8404
   },
   {
     "path": "/components/filelist/widget-github.ts",
-    "size": 12997
+    "size": 13487
+  },
+  {
+    "path": "/components/filelist/widget-google.ts",
+    "size": 14276
+  },
+  {
+    "path": "/components/filelist/widget-index.ts",
+    "size": 13459
   },
   {
     "path": "/components/filelist/widget-local.ts",
-    "size": 7815
+    "size": 8294
   },
   {
     "path": "/components/filelist/widget-search.ts",
-    "size": 11058
+    "size": 11293
   },
   {
     "path": "/components/filelist/widget.d.ts",
-    "size": 2398
+    "size": 4581
   },
   {
     "path": "/components/filelist/widget.ts",
-    "size": 17557
+    "size": 19341
+  },
+  {
+    "path": "/components/forum/forum.css",
+    "size": 12307
+  },
+  {
+    "path": "/components/forum/widget-sidebar.ts",
+    "size": 6035
+  },
+  {
+    "path": "/components/forum/widget-utilities.ts",
+    "size": 6670
+  },
+  {
+    "path": "/components/forum/widget.ts",
+    "size": 20928
   },
   {
     "path": "/components/graph/litegraph.css",
@@ -1490,7 +1618,27 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/graph/widget.ts",
-    "size": 13794
+    "size": 14006
+  },
+  {
+    "path": "/components/keystore/key-parser.ts",
+    "size": 4804
+  },
+  {
+    "path": "/components/keystore/keystore.css",
+    "size": 8290
+  },
+  {
+    "path": "/components/keystore/token-modal.ts",
+    "size": 5825
+  },
+  {
+    "path": "/components/keystore/widget-sidebar.ts",
+    "size": 5989
+  },
+  {
+    "path": "/components/keystore/widget.ts",
+    "size": 14703
   },
   {
     "path": "/components/layout/base.css",
@@ -1498,7 +1646,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/layout/components.css",
-    "size": 7195
+    "size": 6911
   },
   {
     "path": "/components/layout/history.css",
@@ -1513,64 +1661,1132 @@ self.__assetsManifest = [
     "size": 4063
   },
   {
-    "path": "/components/layout/token-modal.ts",
-    "size": 5825
+    "path": "/components/layout/tooltip.css",
+    "size": 1417
   },
   {
-    "path": "/components/layout/tooltip.css",
-    "size": 1351
+    "path": "/components/posts/posts.css",
+    "size": 6505
+  },
+  {
+    "path": "/components/posts/widget-buddy.ts",
+    "size": 11147
+  },
+  {
+    "path": "/components/posts/widget-utils.ts",
+    "size": 7479
+  },
+  {
+    "path": "/components/posts/widget.ts",
+    "size": 4281
   },
   {
     "path": "/components/proxy/checksum.js",
     "size": 5930
   },
   {
+    "path": "/components/proxy/hosting.css",
+    "size": 3258
+  },
+  {
     "path": "/components/proxy/huffman.js",
     "size": 142744
   },
   {
+    "path": "/components/proxy/master-ts.ts",
+    "size": 10709
+  },
+  {
     "path": "/components/proxy/master.js",
-    "size": 9373
+    "size": 14054
+  },
+  {
+    "path": "/components/proxy/repack-whitelist.js",
+    "size": 4516
+  },
+  {
+    "path": "/components/proxy/shownet.js",
+    "size": 8157
+  },
+  {
+    "path": "/components/proxy/socks.0.js",
+    "size": 10323
+  },
+  {
+    "path": "/components/proxy/socks.1.js",
+    "size": 6485
+  },
+  {
+    "path": "/components/proxy/socks.2.js",
+    "size": 4729
+  },
+  {
+    "path": "/components/proxy/socks.3.js",
+    "size": 8927
+  },
+  {
+    "path": "/components/proxy/socks.4.js",
+    "size": 7989
+  },
+  {
+    "path": "/components/proxy/socks.5.js",
+    "size": 12943
   },
   {
     "path": "/components/proxy/socks.parser.js",
-    "size": 7646
+    "size": 11999
+  },
+  {
+    "path": "/components/proxy/socks.password-ts.ts",
+    "size": 6938
   },
   {
     "path": "/components/proxy/socks.password.js",
-    "size": 5903
+    "size": 9079
   },
   {
     "path": "/components/proxy/socks.server.js",
-    "size": 31876
+    "size": 17466
+  },
+  {
+    "path": "/components/proxy/web-config.js",
+    "size": 1154
+  },
+  {
+    "path": "/components/proxy/web-convert.js",
+    "size": 6689
+  },
+  {
+    "path": "/components/proxy/web-layered.js",
+    "size": 4737
+  },
+  {
+    "path": "/components/proxy/web-middle.js",
+    "size": 11383
+  },
+  {
+    "path": "/components/proxy/web-watcher.js",
+    "size": 1379
+  },
+  {
+    "path": "/components/proxy/web-workers-ts.ts",
+    "size": 11955
+  },
+  {
+    "path": "/components/proxy/web-workers.js",
+    "size": 14332
   },
   {
     "path": "/components/proxy/web.js",
-    "size": 17451
+    "size": 5022
+  },
+  {
+    "path": "/components/proxy/websocket.ts",
+    "size": 16685
+  },
+  {
+    "path": "/components/proxy/widget-hosting.ts",
+    "size": 9603
+  },
+  {
+    "path": "/components/ripper/cloak-shim.js",
+    "size": 14615
+  },
+  {
+    "path": "/components/ripper/cmaps/78-EUC-H.bcmap",
+    "size": 2404
+  },
+  {
+    "path": "/components/ripper/cmaps/78-EUC-V.bcmap",
+    "size": 173
+  },
+  {
+    "path": "/components/ripper/cmaps/78-H.bcmap",
+    "size": 2379
+  },
+  {
+    "path": "/components/ripper/cmaps/78-RKSJ-H.bcmap",
+    "size": 2398
+  },
+  {
+    "path": "/components/ripper/cmaps/78-RKSJ-V.bcmap",
+    "size": 173
+  },
+  {
+    "path": "/components/ripper/cmaps/78-V.bcmap",
+    "size": 169
+  },
+  {
+    "path": "/components/ripper/cmaps/78ms-RKSJ-H.bcmap",
+    "size": 2651
+  },
+  {
+    "path": "/components/ripper/cmaps/78ms-RKSJ-V.bcmap",
+    "size": 290
+  },
+  {
+    "path": "/components/ripper/cmaps/83pv-RKSJ-H.bcmap",
+    "size": 905
+  },
+  {
+    "path": "/components/ripper/cmaps/90ms-RKSJ-H.bcmap",
+    "size": 721
+  },
+  {
+    "path": "/components/ripper/cmaps/90ms-RKSJ-V.bcmap",
+    "size": 290
+  },
+  {
+    "path": "/components/ripper/cmaps/90msp-RKSJ-H.bcmap",
+    "size": 715
+  },
+  {
+    "path": "/components/ripper/cmaps/90msp-RKSJ-V.bcmap",
+    "size": 291
+  },
+  {
+    "path": "/components/ripper/cmaps/90pv-RKSJ-H.bcmap",
+    "size": 982
+  },
+  {
+    "path": "/components/ripper/cmaps/90pv-RKSJ-V.bcmap",
+    "size": 260
+  },
+  {
+    "path": "/components/ripper/cmaps/Add-H.bcmap",
+    "size": 2419
+  },
+  {
+    "path": "/components/ripper/cmaps/Add-RKSJ-H.bcmap",
+    "size": 2413
+  },
+  {
+    "path": "/components/ripper/cmaps/Add-RKSJ-V.bcmap",
+    "size": 287
+  },
+  {
+    "path": "/components/ripper/cmaps/Add-V.bcmap",
+    "size": 282
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-CNS1-0.bcmap",
+    "size": 317
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-CNS1-1.bcmap",
+    "size": 371
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-CNS1-2.bcmap",
+    "size": 376
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-CNS1-3.bcmap",
+    "size": 401
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-CNS1-4.bcmap",
+    "size": 405
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-CNS1-5.bcmap",
+    "size": 406
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-CNS1-6.bcmap",
+    "size": 406
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-CNS1-UCS2.bcmap",
+    "size": 41193
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-GB1-0.bcmap",
+    "size": 217
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-GB1-1.bcmap",
+    "size": 250
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-GB1-2.bcmap",
+    "size": 465
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-GB1-3.bcmap",
+    "size": 470
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-GB1-4.bcmap",
+    "size": 601
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-GB1-5.bcmap",
+    "size": 625
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-GB1-UCS2.bcmap",
+    "size": 33974
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Japan1-0.bcmap",
+    "size": 225
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Japan1-1.bcmap",
+    "size": 226
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Japan1-2.bcmap",
+    "size": 233
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Japan1-3.bcmap",
+    "size": 242
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Japan1-4.bcmap",
+    "size": 337
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Japan1-5.bcmap",
+    "size": 430
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Japan1-6.bcmap",
+    "size": 485
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Japan1-UCS2.bcmap",
+    "size": 40951
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Korea1-0.bcmap",
+    "size": 241
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Korea1-1.bcmap",
+    "size": 386
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Korea1-2.bcmap",
+    "size": 391
+  },
+  {
+    "path": "/components/ripper/cmaps/Adobe-Korea1-UCS2.bcmap",
+    "size": 23293
+  },
+  {
+    "path": "/components/ripper/cmaps/B5-H.bcmap",
+    "size": 1086
+  },
+  {
+    "path": "/components/ripper/cmaps/B5-V.bcmap",
+    "size": 142
+  },
+  {
+    "path": "/components/ripper/cmaps/B5pc-H.bcmap",
+    "size": 1099
+  },
+  {
+    "path": "/components/ripper/cmaps/B5pc-V.bcmap",
+    "size": 144
+  },
+  {
+    "path": "/components/ripper/cmaps/CNS-EUC-H.bcmap",
+    "size": 1780
+  },
+  {
+    "path": "/components/ripper/cmaps/CNS-EUC-V.bcmap",
+    "size": 1920
+  },
+  {
+    "path": "/components/ripper/cmaps/CNS1-H.bcmap",
+    "size": 706
+  },
+  {
+    "path": "/components/ripper/cmaps/CNS1-V.bcmap",
+    "size": 143
+  },
+  {
+    "path": "/components/ripper/cmaps/CNS2-H.bcmap",
+    "size": 504
+  },
+  {
+    "path": "/components/ripper/cmaps/CNS2-V.bcmap",
+    "size": 93
+  },
+  {
+    "path": "/components/ripper/cmaps/ETen-B5-H.bcmap",
+    "size": 1125
+  },
+  {
+    "path": "/components/ripper/cmaps/ETen-B5-V.bcmap",
+    "size": 158
+  },
+  {
+    "path": "/components/ripper/cmaps/ETenms-B5-H.bcmap",
+    "size": 101
+  },
+  {
+    "path": "/components/ripper/cmaps/ETenms-B5-V.bcmap",
+    "size": 172
+  },
+  {
+    "path": "/components/ripper/cmaps/ETHK-B5-H.bcmap",
+    "size": 4426
+  },
+  {
+    "path": "/components/ripper/cmaps/ETHK-B5-V.bcmap",
+    "size": 158
+  },
+  {
+    "path": "/components/ripper/cmaps/EUC-H.bcmap",
+    "size": 578
+  },
+  {
+    "path": "/components/ripper/cmaps/EUC-V.bcmap",
+    "size": 170
+  },
+  {
+    "path": "/components/ripper/cmaps/Ext-H.bcmap",
+    "size": 2536
+  },
+  {
+    "path": "/components/ripper/cmaps/Ext-RKSJ-H.bcmap",
+    "size": 2542
+  },
+  {
+    "path": "/components/ripper/cmaps/Ext-RKSJ-V.bcmap",
+    "size": 218
+  },
+  {
+    "path": "/components/ripper/cmaps/Ext-V.bcmap",
+    "size": 215
+  },
+  {
+    "path": "/components/ripper/cmaps/GB-EUC-H.bcmap",
+    "size": 549
+  },
+  {
+    "path": "/components/ripper/cmaps/GB-EUC-V.bcmap",
+    "size": 179
+  },
+  {
+    "path": "/components/ripper/cmaps/GB-H.bcmap",
+    "size": 528
+  },
+  {
+    "path": "/components/ripper/cmaps/GB-V.bcmap",
+    "size": 175
+  },
+  {
+    "path": "/components/ripper/cmaps/GBK-EUC-H.bcmap",
+    "size": 14692
+  },
+  {
+    "path": "/components/ripper/cmaps/GBK-EUC-V.bcmap",
+    "size": 180
+  },
+  {
+    "path": "/components/ripper/cmaps/GBK2K-H.bcmap",
+    "size": 19662
+  },
+  {
+    "path": "/components/ripper/cmaps/GBK2K-V.bcmap",
+    "size": 219
+  },
+  {
+    "path": "/components/ripper/cmaps/GBKp-EUC-H.bcmap",
+    "size": 14686
+  },
+  {
+    "path": "/components/ripper/cmaps/GBKp-EUC-V.bcmap",
+    "size": 181
+  },
+  {
+    "path": "/components/ripper/cmaps/GBpc-EUC-H.bcmap",
+    "size": 557
+  },
+  {
+    "path": "/components/ripper/cmaps/GBpc-EUC-V.bcmap",
+    "size": 181
+  },
+  {
+    "path": "/components/ripper/cmaps/GBT-EUC-H.bcmap",
+    "size": 7290
+  },
+  {
+    "path": "/components/ripper/cmaps/GBT-EUC-V.bcmap",
+    "size": 180
+  },
+  {
+    "path": "/components/ripper/cmaps/GBT-H.bcmap",
+    "size": 7269
+  },
+  {
+    "path": "/components/ripper/cmaps/GBT-V.bcmap",
+    "size": 176
+  },
+  {
+    "path": "/components/ripper/cmaps/GBTpc-EUC-H.bcmap",
+    "size": 7298
+  },
+  {
+    "path": "/components/ripper/cmaps/GBTpc-EUC-V.bcmap",
+    "size": 182
+  },
+  {
+    "path": "/components/ripper/cmaps/H.bcmap",
+    "size": 553
+  },
+  {
+    "path": "/components/ripper/cmaps/Hankaku.bcmap",
+    "size": 132
+  },
+  {
+    "path": "/components/ripper/cmaps/Hiragana.bcmap",
+    "size": 124
+  },
+  {
+    "path": "/components/ripper/cmaps/HKdla-B5-H.bcmap",
+    "size": 2654
+  },
+  {
+    "path": "/components/ripper/cmaps/HKdla-B5-V.bcmap",
+    "size": 148
+  },
+  {
+    "path": "/components/ripper/cmaps/HKdlb-B5-H.bcmap",
+    "size": 2414
+  },
+  {
+    "path": "/components/ripper/cmaps/HKdlb-B5-V.bcmap",
+    "size": 148
+  },
+  {
+    "path": "/components/ripper/cmaps/HKgccs-B5-H.bcmap",
+    "size": 2292
+  },
+  {
+    "path": "/components/ripper/cmaps/HKgccs-B5-V.bcmap",
+    "size": 149
+  },
+  {
+    "path": "/components/ripper/cmaps/HKm314-B5-H.bcmap",
+    "size": 1772
+  },
+  {
+    "path": "/components/ripper/cmaps/HKm314-B5-V.bcmap",
+    "size": 149
+  },
+  {
+    "path": "/components/ripper/cmaps/HKm471-B5-H.bcmap",
+    "size": 2171
+  },
+  {
+    "path": "/components/ripper/cmaps/HKm471-B5-V.bcmap",
+    "size": 149
+  },
+  {
+    "path": "/components/ripper/cmaps/HKscs-B5-H.bcmap",
+    "size": 4437
+  },
+  {
+    "path": "/components/ripper/cmaps/HKscs-B5-V.bcmap",
+    "size": 159
+  },
+  {
+    "path": "/components/ripper/cmaps/Katakana.bcmap",
+    "size": 100
+  },
+  {
+    "path": "/components/ripper/cmaps/KSC-EUC-H.bcmap",
+    "size": 1848
+  },
+  {
+    "path": "/components/ripper/cmaps/KSC-EUC-V.bcmap",
+    "size": 164
+  },
+  {
+    "path": "/components/ripper/cmaps/KSC-H.bcmap",
+    "size": 1831
+  },
+  {
+    "path": "/components/ripper/cmaps/KSC-Johab-H.bcmap",
+    "size": 16791
+  },
+  {
+    "path": "/components/ripper/cmaps/KSC-Johab-V.bcmap",
+    "size": 166
+  },
+  {
+    "path": "/components/ripper/cmaps/KSC-V.bcmap",
+    "size": 160
+  },
+  {
+    "path": "/components/ripper/cmaps/KSCms-UHC-H.bcmap",
+    "size": 2787
+  },
+  {
+    "path": "/components/ripper/cmaps/KSCms-UHC-HW-H.bcmap",
+    "size": 2789
+  },
+  {
+    "path": "/components/ripper/cmaps/KSCms-UHC-HW-V.bcmap",
+    "size": 169
+  },
+  {
+    "path": "/components/ripper/cmaps/KSCms-UHC-V.bcmap",
+    "size": 166
+  },
+  {
+    "path": "/components/ripper/cmaps/KSCpc-EUC-H.bcmap",
+    "size": 2024
+  },
+  {
+    "path": "/components/ripper/cmaps/KSCpc-EUC-V.bcmap",
+    "size": 166
+  },
+  {
+    "path": "/components/ripper/cmaps/LICENSE",
+    "size": 2116
+  },
+  {
+    "path": "/components/ripper/cmaps/NWP-H.bcmap",
+    "size": 2765
+  },
+  {
+    "path": "/components/ripper/cmaps/NWP-V.bcmap",
+    "size": 252
+  },
+  {
+    "path": "/components/ripper/cmaps/RKSJ-H.bcmap",
+    "size": 534
+  },
+  {
+    "path": "/components/ripper/cmaps/RKSJ-V.bcmap",
+    "size": 170
+  },
+  {
+    "path": "/components/ripper/cmaps/Roman.bcmap",
+    "size": 96
+  },
+  {
+    "path": "/components/ripper/cmaps/UniCNS-UCS2-H.bcmap",
+    "size": 48280
+  },
+  {
+    "path": "/components/ripper/cmaps/UniCNS-UCS2-V.bcmap",
+    "size": 156
+  },
+  {
+    "path": "/components/ripper/cmaps/UniCNS-UTF16-H.bcmap",
+    "size": 50419
+  },
+  {
+    "path": "/components/ripper/cmaps/UniCNS-UTF16-V.bcmap",
+    "size": 156
+  },
+  {
+    "path": "/components/ripper/cmaps/UniCNS-UTF32-H.bcmap",
+    "size": 52679
+  },
+  {
+    "path": "/components/ripper/cmaps/UniCNS-UTF32-V.bcmap",
+    "size": 160
+  },
+  {
+    "path": "/components/ripper/cmaps/UniCNS-UTF8-H.bcmap",
+    "size": 53629
+  },
+  {
+    "path": "/components/ripper/cmaps/UniCNS-UTF8-V.bcmap",
+    "size": 157
+  },
+  {
+    "path": "/components/ripper/cmaps/UniGB-UCS2-H.bcmap",
+    "size": 43366
+  },
+  {
+    "path": "/components/ripper/cmaps/UniGB-UCS2-V.bcmap",
+    "size": 193
+  },
+  {
+    "path": "/components/ripper/cmaps/UniGB-UTF16-H.bcmap",
+    "size": 44086
+  },
+  {
+    "path": "/components/ripper/cmaps/UniGB-UTF16-V.bcmap",
+    "size": 178
+  },
+  {
+    "path": "/components/ripper/cmaps/UniGB-UTF32-H.bcmap",
+    "size": 45738
+  },
+  {
+    "path": "/components/ripper/cmaps/UniGB-UTF32-V.bcmap",
+    "size": 182
+  },
+  {
+    "path": "/components/ripper/cmaps/UniGB-UTF8-H.bcmap",
+    "size": 46837
+  },
+  {
+    "path": "/components/ripper/cmaps/UniGB-UTF8-V.bcmap",
+    "size": 181
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UCS2-H.bcmap",
+    "size": 25439
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UCS2-HW-H.bcmap",
+    "size": 119
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UCS2-HW-V.bcmap",
+    "size": 680
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UCS2-V.bcmap",
+    "size": 664
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UTF16-H.bcmap",
+    "size": 39443
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UTF16-V.bcmap",
+    "size": 643
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UTF32-H.bcmap",
+    "size": 40539
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UTF32-V.bcmap",
+    "size": 677
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UTF8-H.bcmap",
+    "size": 41695
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS-UTF8-V.bcmap",
+    "size": 678
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS2004-UTF16-H.bcmap",
+    "size": 39534
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS2004-UTF16-V.bcmap",
+    "size": 647
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS2004-UTF32-H.bcmap",
+    "size": 40630
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS2004-UTF32-V.bcmap",
+    "size": 681
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS2004-UTF8-H.bcmap",
+    "size": 41779
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJIS2004-UTF8-V.bcmap",
+    "size": 682
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJISPro-UCS2-HW-V.bcmap",
+    "size": 705
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJISPro-UCS2-V.bcmap",
+    "size": 689
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJISPro-UTF8-V.bcmap",
+    "size": 726
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJISX0213-UTF32-H.bcmap",
+    "size": 40517
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJISX0213-UTF32-V.bcmap",
+    "size": 684
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJISX02132004-UTF32-H.bcmap",
+    "size": 40608
+  },
+  {
+    "path": "/components/ripper/cmaps/UniJISX02132004-UTF32-V.bcmap",
+    "size": 688
+  },
+  {
+    "path": "/components/ripper/cmaps/UniKS-UCS2-H.bcmap",
+    "size": 25783
+  },
+  {
+    "path": "/components/ripper/cmaps/UniKS-UCS2-V.bcmap",
+    "size": 178
+  },
+  {
+    "path": "/components/ripper/cmaps/UniKS-UTF16-H.bcmap",
+    "size": 26327
+  },
+  {
+    "path": "/components/ripper/cmaps/UniKS-UTF16-V.bcmap",
+    "size": 164
+  },
+  {
+    "path": "/components/ripper/cmaps/UniKS-UTF32-H.bcmap",
+    "size": 26451
+  },
+  {
+    "path": "/components/ripper/cmaps/UniKS-UTF32-V.bcmap",
+    "size": 168
+  },
+  {
+    "path": "/components/ripper/cmaps/UniKS-UTF8-H.bcmap",
+    "size": 27790
+  },
+  {
+    "path": "/components/ripper/cmaps/UniKS-UTF8-V.bcmap",
+    "size": 169
+  },
+  {
+    "path": "/components/ripper/cmaps/V.bcmap",
+    "size": 166
+  },
+  {
+    "path": "/components/ripper/cmaps/WP-Symbol.bcmap",
+    "size": 179
+  },
+  {
+    "path": "/components/ripper/default.css",
+    "size": 5519
+  },
+  {
+    "path": "/components/ripper/downloads.css",
+    "size": 2282
+  },
+  {
+    "path": "/components/ripper/happy-entry.ts",
+    "size": 261
+  },
+  {
+    "path": "/components/ripper/happy-pdf.ts",
+    "size": 6637
+  },
+  {
+    "path": "/components/ripper/happy-start.ts",
+    "size": 10392
+  },
+  {
+    "path": "/components/ripper/happy-utils.ts",
+    "size": 6086
+  },
+  {
+    "path": "/components/ripper/happydom.bundle.js",
+    "size": 5562135
+  },
+  {
+    "path": "/components/ripper/html-worker.js",
+    "size": 19067
+  },
+  {
+    "path": "/components/ripper/jspdf.umd.min.js",
+    "size": 364861
+  },
+  {
+    "path": "/components/ripper/pdf.min.mjs",
+    "size": 458931
+  },
+  {
+    "path": "/components/ripper/pdf.mjs",
+    "size": 889028
+  },
+  {
+    "path": "/components/ripper/pdf.worker.min.mjs",
+    "size": 1264369
+  },
+  {
+    "path": "/components/ripper/pdf.worker.mjs",
+    "size": 2294620
+  },
+  {
+    "path": "/components/ripper/pdf_viewer.css",
+    "size": 175032
+  },
+  {
+    "path": "/components/ripper/widget-browser.ts",
+    "size": 24214
+  },
+  {
+    "path": "/components/ripper/widget-downloads.ts",
+    "size": 3869
+  },
+  {
+    "path": "/components/ripper/widget-virtual.ts",
+    "size": 7635
   },
   {
     "path": "/components/rosetta/antlr-languages.bundle.js",
     "size": 24084015
   },
   {
-    "path": "/components/rosetta/binary.mjs",
-    "size": 141389
+    "path": "/components/rosetta/binary-magics.mjs",
+    "size": 7424
   },
   {
-    "path": "/components/rosetta/parsers.js",
-    "size": 2865
+    "path": "/components/rosetta/binary-q3.mjs",
+    "size": 41774
+  },
+  {
+    "path": "/components/rosetta/binary-q3net.mjs",
+    "size": 19156
+  },
+  {
+    "path": "/components/rosetta/binary-qvm.mjs",
+    "size": 15886
+  },
+  {
+    "path": "/components/rosetta/binary-wasm.mjs",
+    "size": 55743
+  },
+  {
+    "path": "/components/rosetta/binary.mjs",
+    "size": 3608
+  },
+  {
+    "path": "/components/rosetta/languages-antlr.js",
+    "size": 710
+  },
+  {
+    "path": "/components/rosetta/languages-game.bundle.js",
+    "size": 470926
+  },
+  {
+    "path": "/components/rosetta/languages-game.js",
+    "size": 5203
+  },
+  {
+    "path": "/components/rosetta/languages-high.bundle.js",
+    "size": 5259102
+  },
+  {
+    "path": "/components/rosetta/languages-high.js",
+    "size": 4503
+  },
+  {
+    "path": "/components/rosetta/languages-index-browser.js",
+    "size": 42041
+  },
+  {
+    "path": "/components/rosetta/languages-low.bundle.js",
+    "size": 2610233
+  },
+  {
+    "path": "/components/rosetta/languages-low.js",
+    "size": 5093
+  },
+  {
+    "path": "/components/rosetta/languages-meta.bundle.js",
+    "size": 821227
+  },
+  {
+    "path": "/components/rosetta/languages-meta.js",
+    "size": 3365
+  },
+  {
+    "path": "/components/rosetta/languages-ops.bundle.js",
+    "size": 604592
+  },
+  {
+    "path": "/components/rosetta/languages-ops.js",
+    "size": 4440
+  },
+  {
+    "path": "/components/rosetta/languages-query.bundle.js",
+    "size": 9382322
+  },
+  {
+    "path": "/components/rosetta/languages-query.js",
+    "size": 3859
+  },
+  {
+    "path": "/components/rosetta/languages-special.bundle.js",
+    "size": 1530040
+  },
+  {
+    "path": "/components/rosetta/languages-special.js",
+    "size": 3737
+  },
+  {
+    "path": "/components/rosetta/languages-web.bundle.js",
+    "size": 2159091
+  },
+  {
+    "path": "/components/rosetta/languages-web.js",
+    "size": 4825
+  },
+  {
+    "path": "/components/rosetta/languages.yml",
+    "size": 161275
+  },
+  {
+    "path": "/components/rosetta/parsers.mjs",
+    "size": 22166
   },
   {
     "path": "/components/rosetta/QVMDisas.py",
-    "size": 33514
+    "size": 33522
   },
   {
-    "path": "/components/rosetta/rosetta.js",
-    "size": 127584
+    "path": "/components/rosetta/rosetta-asi.mjs",
+    "size": 3480
   },
   {
-    "path": "/components/rosetta/worker-language.js",
-    "size": 23667
+    "path": "/components/rosetta/rosetta-blocks.mjs",
+    "size": 23651
+  },
+  {
+    "path": "/components/rosetta/rosetta-detect.mjs",
+    "size": 14306
+  },
+  {
+    "path": "/components/rosetta/rosetta-grammar-antlr.mjs",
+    "size": 6163
+  },
+  {
+    "path": "/components/rosetta/rosetta-grammar-js.mjs",
+    "size": 7385
+  },
+  {
+    "path": "/components/rosetta/rosetta-grammar-q3.mjs",
+    "size": 5161
+  },
+  {
+    "path": "/components/rosetta/rosetta-grammars.mjs",
+    "size": 10583
+  },
+  {
+    "path": "/components/rosetta/rosetta-lexer-antlr.mjs",
+    "size": 9314
+  },
+  {
+    "path": "/components/rosetta/rosetta-lexer-c.mjs",
+    "size": 11661
+  },
+  {
+    "path": "/components/rosetta/rosetta-lexer-functional.mjs",
+    "size": 11673
+  },
+  {
+    "path": "/components/rosetta/rosetta-lexer-js.mjs",
+    "size": 8709
+  },
+  {
+    "path": "/components/rosetta/rosetta-lexer-json.mjs",
+    "size": 2083
+  },
+  {
+    "path": "/components/rosetta/rosetta-lexer-make.mjs",
+    "size": 5108
+  },
+  {
+    "path": "/components/rosetta/rosetta-lexer-markdown.mjs",
+    "size": 1929
+  },
+  {
+    "path": "/components/rosetta/rosetta-lexer-q3.mjs",
+    "size": 8467
+  },
+  {
+    "path": "/components/rosetta/rosetta-neighbors.mjs",
+    "size": 11794
+  },
+  {
+    "path": "/components/rosetta/rosetta-rules.mjs",
+    "size": 8981
+  },
+  {
+    "path": "/components/rosetta/rosetta-scopes.js",
+    "size": 41
+  },
+  {
+    "path": "/components/rosetta/rosetta-types.d.ts",
+    "size": 8559
+  },
+  {
+    "path": "/components/rosetta/rosetta.bundle.js",
+    "size": 1185584
+  },
+  {
+    "path": "/components/rosetta/rosetta.mjs",
+    "size": 12851
+  },
+  {
+    "path": "/components/rosetta/worker-language.mjs",
+    "size": 6452
+  },
+  {
+    "path": "/components/settings/settings.css",
+    "size": 7163
+  },
+  {
+    "path": "/components/settings/widget-core.ts",
+    "size": 3727
+  },
+  {
+    "path": "/components/settings/widget-editor.ts",
+    "size": 2698
+  },
+  {
+    "path": "/components/settings/widget-github.ts",
+    "size": 3415
+  },
+  {
+    "path": "/components/settings/widget-paths.ts",
+    "size": 3025
+  },
+  {
+    "path": "/components/settings/widget-xterm.ts",
+    "size": 2169
+  },
+  {
+    "path": "/components/settings/widget.ts",
+    "size": 3181
+  },
+  {
+    "path": "/components/status/d3.js",
+    "size": 587043
+  },
+  {
+    "path": "/components/status/d3.min.js",
+    "size": 290866
+  },
+  {
+    "path": "/components/status/generate.ts",
+    "size": 15273
+  },
+  {
+    "path": "/components/status/middleware.js",
+    "size": 2131
+  },
+  {
+    "path": "/components/status/status-data.json",
+    "size": 50130
+  },
+  {
+    "path": "/components/status/widget.ts",
+    "size": 34664
   },
   {
     "path": "/components/terminal/commands-build.js",
@@ -1594,11 +2810,11 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/terminal/commands.js",
-    "size": 24329
+    "size": 24382
   },
   {
     "path": "/components/terminal/events.ts",
-    "size": 21444
+    "size": 21442
   },
   {
     "path": "/components/terminal/history.ts",
@@ -1610,7 +2826,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/terminal/render.ts",
-    "size": 13362
+    "size": 13807
   },
   {
     "path": "/components/terminal/search.ts",
@@ -1630,7 +2846,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/terminal/widget.ts",
-    "size": 19352
+    "size": 19381
   },
   {
     "path": "/components/terminal/xterm-addon-fit.js",
@@ -1643,6 +2859,26 @@ self.__assetsManifest = [
   {
     "path": "/components/terminal/xterm.js",
     "size": 977164
+  },
+  {
+    "path": "/components/theme/all.css",
+    "size": 141539
+  },
+  {
+    "path": "/components/theme/all.min.css",
+    "size": 90246
+  },
+  {
+    "path": "/components/theme/bootstrap-icons.min.css",
+    "size": 85840
+  },
+  {
+    "path": "/components/theme/bootstrap-icons.woff",
+    "size": 180288
+  },
+  {
+    "path": "/components/theme/bootstrap-icons.woff2",
+    "size": 134044
   },
   {
     "path": "/components/theme/boxicons-brands.min.css",
@@ -1659,6 +2895,22 @@ self.__assetsManifest = [
   {
     "path": "/components/theme/boxicons-brands.woff2",
     "size": 39988
+  },
+  {
+    "path": "/components/theme/boxicons-filled.min.css",
+    "size": 85938
+  },
+  {
+    "path": "/components/theme/boxicons-filled.ttf",
+    "size": 299720
+  },
+  {
+    "path": "/components/theme/boxicons-filled.woff",
+    "size": 130418
+  },
+  {
+    "path": "/components/theme/boxicons-filled.woff2",
+    "size": 97372
   },
   {
     "path": "/components/theme/boxicons.css",
@@ -1681,12 +2933,44 @@ self.__assetsManifest = [
     "size": 114152
   },
   {
+    "path": "/components/theme/fa-brands-400.woff2",
+    "size": 115420
+  },
+  {
+    "path": "/components/theme/fa-regular-400.woff2",
+    "size": 19512
+  },
+  {
+    "path": "/components/theme/fa-solid-900.woff2",
+    "size": 119488
+  },
+  {
+    "path": "/components/theme/fa-v4compatibility.woff2",
+    "size": 4168
+  },
+  {
     "path": "/components/theme/theme-elements.css",
     "size": 12184
   },
   {
     "path": "/components/theme/theme.css",
-    "size": 39612
+    "size": 39639
+  },
+  {
+    "path": "/components/tools/drag-and-drop.ts",
+    "size": 6457
+  },
+  {
+    "path": "/components/tools/tools.css",
+    "size": 8841
+  },
+  {
+    "path": "/components/tools/widget-sidebar.ts",
+    "size": 6689
+  },
+  {
+    "path": "/components/tools/widget.ts",
+    "size": 8981
   },
   {
     "path": "/components/workers/commit-worker.js",
@@ -1694,7 +2978,7 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/workers/github.js",
-    "size": 38298
+    "size": 38372
   },
   {
     "path": "/components/workers/lg2.js",
@@ -1742,43 +3026,79 @@ self.__assetsManifest = [
   },
   {
     "path": "/components/workers/local.js",
-    "size": 19706
+    "size": 19979
   },
   {
     "path": "/components/workers/search-worker.js",
-    "size": 5751
+    "size": 5752
   },
   {
     "path": "/components/workers/sys_fs.js",
     "size": 57369
   },
   {
+    "path": "/cors.json",
+    "size": 593
+  },
+  {
+    "path": "/dev.js",
+    "size": 2451
+  },
+  {
+    "path": "/favicon.ico",
+    "size": 15406
+  },
+  {
     "path": "/index.html",
-    "size": 2083
+    "size": 2572
   },
   {
     "path": "/jsconfig.json",
-    "size": 1154
+    "size": 1155
+  },
+  {
+    "path": "/logo-tiny.png",
+    "size": 163379
   },
   {
     "path": "/package-lock.json",
-    "size": 232945
+    "size": 267900
   },
   {
     "path": "/package.json",
-    "size": 1678
+    "size": 2240
+  },
+  {
+    "path": "/parrot-config.json",
+    "size": 230
+  },
+  {
+    "path": "/README.md",
+    "size": 8298
   },
   {
     "path": "/service-worker.js",
-    "size": 35060
+    "size": 38923
   },
   {
     "path": "/tsconfig.json",
-    "size": 911
+    "size": 912
+  },
+  {
+    "path": "/webpack.antlr.js",
+    "size": 5561
+  },
+  {
+    "path": "/webpack.happydom.js",
+    "size": 2927
   },
   {
     "path": "/webpack.prod.js",
-    "size": 4494
+    "size": 4714
+  },
+  {
+    "path": "/webpack.rosetta.js",
+    "size": 4431
   },
   {
     "path": "/womp.LICENSE",

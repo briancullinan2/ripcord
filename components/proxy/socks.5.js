@@ -34,6 +34,7 @@ const { _onUDPMessage } = require('./socks.0.js');
  * @property {string} [method]
  * @property {string} [url]
  * @property {string} [hostname]
+ * @property {string} [requestId]
  * @property {number} [port]
  * @property {Uint8Array | string} [data]
  * @property {Uint8Array | string} [body]
@@ -360,6 +361,7 @@ async function proxyHTTPCommand(socket, reqInfo, onData)
 		const finalResponse = redirectChain[redirectChain.length - 1];
 
 		// 3. Frame HAR-ready response output
+		/** @type {any} */
 		const outputPayload = {
 			status: finalResponse.statusCode,
 			statusText: finalResponse.statusText,
@@ -375,6 +377,10 @@ async function proxyHTTPCommand(socket, reqInfo, onData)
 			data: finalResponse.body?.toString('utf-8'),
 			dataEncoding: 'utf-8'
 		};
+		if(decodedPayload.requestId)
+		{
+			outputPayload.requestId = decodedPayload.requestId;
+		}
 
 		const responseBuffer = Buffer.from(JSON.stringify(outputPayload));
 

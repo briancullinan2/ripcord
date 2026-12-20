@@ -8,7 +8,7 @@ import
 } from './widget-utilities';
 import { ForumSidebarWidget } from './widget-sidebar';
 import { Message } from '@lumino/messaging';
-import type { VirtualRendererManager } from './widget-virtual';
+import { VirtualRendererManager } from '../ripper/widget-virtual';
 import type { WebSocketMonitor } from '../proxy/websocket';
 
 const widgetSelf: LuminoLayoutWindow & GlobalToolbarsWindow & WidgetExtensionsWindow & {
@@ -37,6 +37,8 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 		</div>`;
 
 	private initialize?: Promise<void> | undefined;
+	private canvasSent: boolean = false;
+	private offscreenCanvas?: HTMLCanvasElement;
 
 	constructor(title?: string, options?: IMainpanelOptions<ForumWidget, ForumSidebarNode[]>)
 	{
@@ -144,7 +146,7 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 
 		const goBtn = document.createElement('button');
 		goBtn.className = 'sc-btn';
-		goBtn.innerHTML = `<i class='bx bx-right-arrow-alt'></i> Go`;
+		goBtn.innerHTML = `Go <i class='bx bx-arrow-right'></i>`;
 		goBtn.addEventListener('click', () => this.navigate());
 
 		this.addrInput = document.createElement('input');
@@ -217,10 +219,15 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 		widgetSelf.VirtualRendererManager.init({
 			html: ForumWidget.LOADING_DOCUMENT.replace('${url}', this.addrInput.value),
 			targetUrl: this.addrInput.value,
-			//canvasEl: !this.canvasSent ? this.offscreenCanvas : undefined,
+			canvasEl: !this.canvasSent ? this.offscreenCanvas : undefined,
 			height: this.node?.clientHeight,
 			width: this.node?.clientWidth,
 		});
+
+		if(this.offscreenCanvas)
+		{
+			this.canvasSent = true;
+		}
 	}
 
 	protected override async onAfterAttach(msg: Message): Promise<void>
@@ -255,6 +262,10 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 			emptyBox.classList.add('fb-content-wrapper');
 			emptyBox.innerHTML = ForumWidget.EMPTY_TEXT;
 			this.node.appendChild(emptyBox);
+			const scrollEl = this.node.querySelector('.fb-main-scroll') as HTMLDivElement;
+			this.offscreenCanvas = document.createElement('canvas');
+			this.offscreenCanvas.className = 'sc-preview-canvas';
+			scrollEl.appendChild(this.offscreenCanvas);
 			return;
 		}
 

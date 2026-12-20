@@ -76,7 +76,7 @@ workerSelf.WebSocketMonitor?.serverResponse.connect((_, args) => handleIncomingH
 
 /**
  * @typedef {Object} GlobalWorkerScope
- * @property {typeof import('../proxy/websocket').WebSocketMonitor} [WebSocketMonitor]
+ * @property {typeof import('../proxy/websocket.ts').WebSocketMonitor} [WebSocketMonitor]
  * @property {import('happy-dom')} [HappyDOM]
  * @property {import('happy-dom').Window} [Window]
  * @property {typeof import('jsdom')} [jsdom]
@@ -85,7 +85,7 @@ workerSelf.WebSocketMonitor?.serverResponse.connect((_, args) => handleIncomingH
  * @property {(event: MessageEvent<IncomingWorkerMessage>) => Promise<void> | void} onmessage
  * @property {(win: Window, jspdfLibrary: any, options: PDFGenerationOptions) => Promise<ArrayBuffer>} [generatePDFFromVirtualDOM]
  * @property {((doc: Document | import('happy-dom').Document) => Record<string, Element[]>)} [extractAndTagElements]
- * @property {typeof import('../proxy/websocket').WebSocketMonitor} [WebSocketMonitor]
+ * @property {typeof import('../proxy/websocket.ts').WebSocketMonitor} [WebSocketMonitor]
  */
 
 /* ======================================================================== */
@@ -333,6 +333,11 @@ workerSelf.onmessage = async (event) =>
 				workerSelf.canvasCtx = workerSelf.offscreenCanvas?.getContext('2d');
 			}
 			workerSelf.WebSocketMonitor?.initQ3Socks5Networking();
+			debugger;
+			if(html.includes('>Loading '))
+			{
+				await navigate(url);
+			}
 			createVirtualDOM(html, url, engine);
 			if(workerSelf.activeDocument)
 			{
@@ -359,21 +364,30 @@ workerSelf.onmessage = async (event) =>
 			let pdf;
 			if(!bitmap)
 			{
-				pdf = await workerSelf.generatePDFFromVirtualDOM?.(
-					workerSelf.activeWindow,
-					workerSelf.jspdf,
-					height && width
-						? {
-							format: [pxToPt(width), pxToPt(height)],
-							unit: 'pt'
-						}
-						: {}
-				);
+				try
+				{
+					pdf = await workerSelf.generatePDFFromVirtualDOM?.(
+						workerSelf.activeWindow,
+						workerSelf.jspdf,
+						height && width
+							? {
+								format: [pxToPt(width), pxToPt(height)],
+								unit: 'pt'
+							}
+							: {}
+					);
+				}
+				catch(up)
+				{
+					console.warn(up);
+				}
 			}
 
 			workerSelf.postMessage(pdf
 				? { requestId, type: 'RENDER_COMPLETE', pdf: pdf }
-				: { requestId, type: 'RENDER_COMPLETE', bitmap: bitmap });
+				: bitmap
+					? { requestId, type: 'RENDER_COMPLETE', bitmap: bitmap }
+					: { requestId, type: 'RENDER_COMPLETE', html: workerSelf.activeDocument?.body.innerHTML });
 			break;
 		}
 
@@ -473,12 +487,15 @@ workerSelf.onmessage = async (event) =>
 };
 const pxToPt = (/** @type {number} */ px) => px * 0.75;
 
+/** @type {Record<string, function>} */
+const pendingRequests = {};
+
 
 /**
  *
  * @param {string} fromAddr
  * @param {Uint8Array} data
- * @returns {Promise<void>}
+ * @returns {Promise<string | undefined>}
  */
 async function handleIncomingHTTPResponse(fromAddr, data)
 {
@@ -525,6 +542,20 @@ async function handleIncomingHTTPResponse(fromAddr, data)
 				);
 				return;
 			}
+
+
+			if(workerSelf.activeDocument
+				&& workerSelf.activeDocument.body.innerHTML.startsWith('Loading '))
+			{
+				workerSelf.activeDocument.body.innerHTML = htmlContent;
+			}
+
+			if(pendingRequests[responseData.requestId])
+			{
+				pendingRequests[responseData.requestId](htmlContent);
+				delete pendingRequests[responseData.requestId];
+			}
+
 		} catch(err)
 		{
 			console.warn('[MiniBrowser] Failed to parse response JSON wrapper, treating as raw string:', err);
@@ -535,6 +566,8 @@ async function handleIncomingHTTPResponse(fromAddr, data)
 		htmlContent = proxyContent;
 	}
 
+
+	return htmlContent;
 }
 
 
@@ -543,7 +576,7 @@ async function handleIncomingHTTPResponse(fromAddr, data)
  * @param {string} address
  * @returns
  */
-function navigate(address)
+async function navigate(address)
 {
 	const url = address.trim();
 	if(!url) return;
@@ -553,6 +586,7 @@ function navigate(address)
 
 	const requestId = generateGUID();
 	const payload = JSON.stringify({
+		requestId,
 		method: 'GET',
 		url: url,
 		//	auth: (user || pass) ? { user, pass } : undefined
@@ -566,6 +600,11 @@ function navigate(address)
 		const parsedPort = parseInt(parsed.port);
 		workerSelf.WebSocketMonitor.sendHTTPRequest(parsed.hostname, !isNaN(parsedPort) ? parsedPort : (parsed.protocol.includes('https') ? 443 : 80), payload);
 	}
+
+	return new Promise(resolve =>
+	{
+		pendingRequests[requestId] = resolve;
+	});
 }
 
 /**

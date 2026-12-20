@@ -14,6 +14,7 @@
 		"generate-status": "npx ts-node -O \"{\\\"module\\\":\\\"commonjs\\\",\\\"moduleResolution\\\":\\\"node\\\"}\" components/status/generate.ts",
 		"build": "webpack --config webpack.prod.js",
 		"build-template": "webpack --config webpack.template.js",
+		"build-happydom": "webpack --config webpack.happydom.js",
 		"set-google": "gcloud storage buckets update gs://quake.games --cors-file=cors-json-file.json"
 	},
 	"dependencies": {
@@ -29,6 +30,7 @@
 		"express": "^5.2.1",
 		"fabric": "^7.4.0",
 		"happy-dom": "^21.0.4",
+		"happy-dom-without-node": "^14.12.3",
 		"ip6addr": "^0.2.5",
 		"jspdf": "^4.2.1",
 		"jszip": "^3.10.1",
