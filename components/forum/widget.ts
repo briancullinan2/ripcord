@@ -7,8 +7,14 @@ import
 	ForumSection, ForumSelectionState, ForumSidebarNode, ForumThread, ForumTopActivity
 } from './widget-utilities';
 import { ForumSidebarWidget } from './widget-sidebar';
+import { Message } from '@lumino/messaging';
+import type { VirtualRendererManager } from './widget-virtual';
+import type { WebSocketMonitor } from '../proxy/websocket';
 
-const widgetSelf: LuminoLayoutWindow & GlobalToolbarsWindow & WidgetExtensionsWindow = self as unknown as any;
+const widgetSelf: LuminoLayoutWindow & GlobalToolbarsWindow & WidgetExtensionsWindow & {
+	VirtualRendererManager: typeof VirtualRendererManager;
+	WebSocketMonitor: typeof WebSocketMonitor,
+} = self as unknown as any;
 
 
 export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, ForumSidebarNode>
@@ -30,6 +36,8 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 			</div>
 		</div>`;
 
+	private initialize?: Promise<void> | undefined;
+
 	constructor(title?: string, options?: IMainpanelOptions<ForumWidget, ForumSidebarNode[]>)
 	{
 		super(title ?? 'phpBB Viewer', options);
@@ -41,6 +49,20 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 		this._sidebarWidget = sidebar as unknown as typeof this._sidebarWidget;
 
 		this.filterAndRender();
+		if(!widgetSelf.WebSocketMonitor)
+		{
+			this.initialize = widgetSelf.preloadDependencies?.([
+				'/components/ripper/widget-virtual.ts',
+				'/components/rcon/websocket.ts',
+			])
+				.then(() =>
+					widgetSelf.WebSocketMonitor.initQ3Socks5Networking()
+				);
+		}
+		else
+		{
+			widgetSelf.WebSocketMonitor.initQ3Socks5Networking();
+		}
 	}
 
 	public dropFiles(files: FileList): void
@@ -182,12 +204,46 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 		// this.favStarBtn.innerHTML = isFav ? `<i class='bx bxs-star' style='color:#fbc02d;'></i>` : `<i class='bx bx-star'></i>`;
 	}
 
+	private static LOADING_DOCUMENT = '<html><body style="background:#1e1e1e;color:#888;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">Loading ${url}...</body></html>';
+
 	protected navigate()
 	{
+		const url = this.addrInput.value.trim();
+		if(!url) return;
 
+		const user = this.userInput.value;
+		const pass = this.passInput.value;
+
+		widgetSelf.VirtualRendererManager.init({
+			html: ForumWidget.LOADING_DOCUMENT.replace('${url}', this.addrInput.value),
+			targetUrl: this.addrInput.value,
+			//canvasEl: !this.canvasSent ? this.offscreenCanvas : undefined,
+			height: this.node?.clientHeight,
+			width: this.node?.clientWidth,
+		});
 	}
 
+	protected override async onAfterAttach(msg: Message): Promise<void>
+	{
+		super.onAfterAttach(msg);
+		if(this.initialize)
+		{
+			await this.initialize;
+		}
+		requestAnimationFrame(() =>
+		{
+			this.navigate();
+		});
+	}
 
+	protected override onAfterShow(msg: Message): void
+	{
+		super.onAfterShow(msg);
+		requestAnimationFrame(() =>
+		{
+			this.navigate();
+		});
+	}
 
 	protected filterAndRender(): void
 	{
