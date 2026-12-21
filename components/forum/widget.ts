@@ -227,7 +227,20 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 			height: this.node?.clientHeight,
 			width: this.node?.clientWidth,
 		});
-
+		if(typeof html === 'string')
+		{
+			let mainHtml = this.node.querySelector('.fb-main-html');
+			if(!mainHtml)
+			{
+				mainHtml = document.createElement('div');
+				mainHtml.classList.add('fb-main-html');
+				const container = this.node.querySelector('.fb-main-scroll')
+					?? this.node.querySelector('.fb-content-wrapper')
+					?? this.node;
+				container?.appendChild(mainHtml);
+			}
+			mainHtml.innerHTML = html;
+		}
 	}
 
 	protected override async onAfterAttach(msg: Message): Promise<void>
