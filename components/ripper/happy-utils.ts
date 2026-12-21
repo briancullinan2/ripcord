@@ -20,15 +20,26 @@ export function extractAndTagElements(doc: Document): Record<string, Element[]>
 	{
 		const tagName = el.tagName.toLowerCase();
 		let hasAttribute = false;
-
+		if(tagName === 'base')
+		{
+			return true;
+		}
 
 		// Convert loading attributes to data-src-was
 		loadingAttributes.forEach(attr =>
 		{
 			if(el.hasAttribute(attr))
 			{
-				hasAttribute = true;
 				const val = el.getAttribute(attr);
+
+				if(val?.includes('about:blank'))
+				{
+					return true;
+				} else
+				{
+					hasAttribute = true;
+				}
+
 				if(val)
 				{
 					el.setAttribute(`data-src-was`, val);

@@ -74,7 +74,7 @@ export class VirtualRendererManager
 				case 'INIT_COMPLETE':
 				case 'RENDER_COMPLETE':
 					managerSelf.VirtualRendererManager.isInitialized = true;
-					pending.resolve(event.data?.pdf ?? event.data?.bitmap);
+					pending.resolve(event.data?.pdf ?? event.data?.bitmap ?? event.data?.html);
 					break;
 
 				case 'INTERACTION_COMPLETE':

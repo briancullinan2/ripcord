@@ -122,15 +122,23 @@ workerSelf.WebSocketMonitor?.serverResponse.connect((_, args) => handleIncomingH
 function createVirtualDOM(html, url = 'https://virtual.local/', preferredEngine = 'auto')
 {
 	let initialized = false;
-	if(workerSelf.document)
-	{
-		initialized = true;
-		workerSelf.document.open();
-		// @ts-ignore
-		document.baseURI = url;
-		document.write(html);
-		return;
-	}
+	// if(workerSelf.document)
+	// {
+	// 	initialized = true;
+	// 	workerSelf.document.open();
+	// 	// @ts-ignore
+	// 	document.baseURI = url;
+	// 	let base = document.querySelector('base');
+	// 	if(!base)
+	// 	{
+	// 		base = document.createElement('base');
+	// 		document.head?.prepend(base);
+	// 	}
+	// 	base.href = url;
+	// 	debugger;
+	// 	document.write(html);
+	// 	return;
+	// }
 
 	// 1. Try Happy DOM First
 	if((preferredEngine === 'happy-dom' || preferredEngine === 'auto') && workerSelf.HappyDOM)
@@ -333,12 +341,13 @@ workerSelf.onmessage = async (event) =>
 				workerSelf.canvasCtx = workerSelf.offscreenCanvas?.getContext('2d');
 			}
 			workerSelf.WebSocketMonitor?.initQ3Socks5Networking();
-			debugger;
 			if(html.includes('>Loading '))
 			{
 				await navigate(url);
+			} else
+			{
+				createVirtualDOM(html, url, engine);
 			}
-			createVirtualDOM(html, url, engine);
 			if(workerSelf.activeDocument)
 			{
 				const elements = workerSelf.extractAndTagElements?.(workerSelf.activeDocument);
@@ -545,9 +554,10 @@ async function handleIncomingHTTPResponse(fromAddr, data)
 
 
 			if(workerSelf.activeDocument
-				&& workerSelf.activeDocument.body.innerHTML.startsWith('Loading '))
+				&& workerSelf.activeDocument.body.innerHTML.includes('>Loading '))
 			{
-				workerSelf.activeDocument.body.innerHTML = htmlContent;
+				createVirtualDOM(htmlContent, targetUrl);
+				// workerSelf.activeDocument.body.innerHTML = htmlContent;
 			}
 
 			if(pendingRequests[responseData.requestId])

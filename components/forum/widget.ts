@@ -208,7 +208,7 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 
 	private static LOADING_DOCUMENT = '<html><body style="background:#1e1e1e;color:#888;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">Loading ${url}...</body></html>';
 
-	protected navigate()
+	protected async navigate()
 	{
 		const url = this.addrInput.value.trim();
 		if(!url) return;
@@ -216,7 +216,11 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 		const user = this.userInput.value;
 		const pass = this.passInput.value;
 
-		widgetSelf.VirtualRendererManager.init({
+		if(this.offscreenCanvas)
+		{
+			this.canvasSent = true;
+		}
+		const html = await widgetSelf.VirtualRendererManager.init({
 			html: ForumWidget.LOADING_DOCUMENT.replace('${url}', this.addrInput.value),
 			targetUrl: this.addrInput.value,
 			canvasEl: !this.canvasSent ? this.offscreenCanvas : undefined,
@@ -224,10 +228,6 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 			width: this.node?.clientWidth,
 		});
 
-		if(this.offscreenCanvas)
-		{
-			this.canvasSent = true;
-		}
 	}
 
 	protected override async onAfterAttach(msg: Message): Promise<void>

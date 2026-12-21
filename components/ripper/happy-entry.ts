@@ -1,6 +1,6 @@
 import * as HappyDOMModule from 'happy-dom-without-node';
 //import * as jspdf from 'jspdf';
-import '../proxy/websocket.ts';
+import '../proxy/websocket';
 import './happy-start';
 import './happy-utils';
 import './happy-pdf';
