@@ -8,7 +8,8 @@
 1. Chrome Base Reset & Web-to-Print Settings
 ========================================================================== */
 
-:root {
+:root,
+:scope {
 	/* Default Web Mode Variables */
 	--bg-color: transparent;
 	--text-color: #202124;
@@ -43,7 +44,8 @@ html {
 	tab-size: 4;
 }
 
-body {
+body,
+.fb-main-html {
 	margin: 0;
 	padding: 1rem;
 	background-color: var(--bg-color);
@@ -257,7 +259,9 @@ select {
 }
 
 @media print {
-	body {
+
+	body,
+	.fb-main-html {
 		padding: 0;
 		background-color: var(--bg-color) !important;
 		-webkit-print-color-adjust: exact !important;

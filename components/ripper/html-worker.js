@@ -4,7 +4,7 @@
 /* 0. SAFE DEPENDENCY IMPORTING WITH ISOLATED ERROR HANDLING                */
 /* ======================================================================== */
 
-/** @type {Worker & GlobalWorkerScope & HtmlWorkerSelf} */
+/** @type {Worker & GlobalWorkerScope & HtmlWorkerSelf & import('../bundle/local.d').LocalWindow} */
 const workerSelf = /** @type {any} */ (self);
 
 workerSelf.window = self;
@@ -32,6 +32,7 @@ function safeImportScript(scriptPath)
 }
 
 // Individually import dependencies so one failure doesn't halt execution
+const hasLocal = safeImportScript('/components/workers/local.js?t=' + Date.now()) || safeImportScript('https://cdn.jsdelivr.net/npm/happy-dom@13.3.0/dist/happy-dom.js');
 const hasHappyDOM = safeImportScript('/components/ripper/happydom.bundle.js?t=' + Date.now()) || safeImportScript('https://cdn.jsdelivr.net/npm/happy-dom@13.3.0/dist/happy-dom.js');
 const hasJSDOM = safeImportScript('/components/ripper/jsdom.bundle.js?t=' + Date.now()) || safeImportScript('https://cdn.jsdelivr.net/npm/jsdom@24.0.0/lib/jsdom.js');
 const hasJSPDF = safeImportScript('/components/ripper/jspdf.umd.min.js?t=' + Date.now()) || safeImportScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
@@ -79,6 +80,7 @@ workerSelf.WebSocketMonitor?.serverResponse.connect((_, args) => handleIncomingH
  * @property {typeof import('../proxy/websocket.ts').WebSocketMonitor} [WebSocketMonitor]
  * @property {import('happy-dom')} [HappyDOM]
  * @property {import('happy-dom').Window} [Window]
+ * @property {string} [environmentRepository]
  * @property {typeof import('jsdom')} [jsdom]
  * @property {{ jsPDF: new (options?: import('jspdf').jsPDFOptions) => import('jspdf').jsPDF }} [jspdf]
  * @property {(message: any, transferables?: Transferable[]) => void} postMessage
@@ -110,7 +112,23 @@ workerSelf.WebSocketMonitor?.serverResponse.connect((_, args) => handleIncomingH
 /* ======================================================================== */
 /* 1. VIRTUAL DOM INITIALIZATION (HAPPY DOM / JSDOM DUAL ENGINE)            */
 /* ======================================================================== */
+/**
+ *
+ * @param {string} database
+ * @param {import('../bundle/local.d').SchemaStoreConfig[]} scheme
+ */
+async function ensureDatabaseContainer(database, scheme = workerSelf.DB_SCHEME ?? [])
+{
+	const databases = await workerSelf.getDatabaseMetadata?.();
+	const shouldInstall = (await workerSelf.needsInstall?.(database, scheme))?.item3;
+	const missing = databases?.filter((d) => d.key === database).length === 0;
 
+	if(missing || shouldInstall)
+	{
+		await workerSelf.deleteOldDatabase?.(database);
+		await workerSelf.setupDatabase?.(database, scheme);
+	}
+}
 
 /**
  * Creates and configures a virtual document using Happy DOM (preferred) or JSDOM (fallback).
@@ -139,6 +157,7 @@ function createVirtualDOM(html, url = 'https://virtual.local/', preferredEngine 
 	// 	document.write(html);
 	// 	return;
 	// }
+
 
 	// 1. Try Happy DOM First
 	if((preferredEngine === 'happy-dom' || preferredEngine === 'auto') && workerSelf.HappyDOM)
@@ -334,26 +353,36 @@ workerSelf.onmessage = async (event) =>
 	switch(type)
 	{
 		case 'INIT': {
-			const { html, url, canvas, engine, } = payload;
+			const { html, url, canvas, engine, database } = payload;
+			workerSelf.environmentRepository = database;
+
+			const local = new URL(url);
+			const domain = local.host.replace(/[^a-z0-9]/gi, '_');
+			const schema = Object.assign({}, workerSelf.DB_SCHEME, { key: domain });
+			await ensureDatabaseContainer(domain, schema);
+
 			if(canvas)
 			{
 				workerSelf.offscreenCanvas = canvas;
 				workerSelf.canvasCtx = workerSelf.offscreenCanvas?.getContext('2d');
 			}
 			workerSelf.WebSocketMonitor?.initQ3Socks5Networking();
+
 			if(html.includes('>Loading '))
 			{
-				await navigate(url);
+				const [content, response] = await navigate(url);
+				// TODO: cookies?
 			} else
 			{
 				createVirtualDOM(html, url, engine);
 			}
+
 			if(workerSelf.activeDocument)
 			{
 				const elements = workerSelf.extractAndTagElements?.(workerSelf.activeDocument);
 				for(const el of /** @type {HTMLScriptElement[]} */(elements?.script ?? []))
 				{
-					const content = await navigate(el.src);
+					const [content, response] = await navigate(el.src);
 					if(el.tagName.toLowerCase() === 'stylesheet')
 					{
 						const stylesheet = workerSelf.activeDocument.createElement('style');
@@ -363,6 +392,15 @@ ${content}
 }` ;
 						workerSelf.activeDocument.body.prepend(stylesheet);
 					}
+					else if(el.tagName.toLowerCase() === 'img')
+					{
+						el.src = `data:${response.headers['content-type']};base64,${atob(content)}`;
+					}
+					else if(el.tagName.toLowerCase() === 'javascript')
+					{
+						// TODO: save in IDB and import through service worker
+
+					}
 					// TODO: report browser files back to front end for network traffic monitor
 				}
 				for(const el of /** @type {HTMLStyleElement[]} */(Array.from(document.querySelectorAll('head style'))))
@@ -371,6 +409,15 @@ ${content}
 					stylesheet.innerHTML = `
 @scope (.fb-main-html) {
 ${el.innerHTML}
+}` ;
+					workerSelf.activeDocument.body.prepend(stylesheet);
+				}
+				{
+					const defaultCSS = await (await fetch('/components/ripper/default.css')).text();
+					const stylesheet = workerSelf.activeDocument.createElement('style');
+					stylesheet.innerHTML = `
+@scope (.fb-main-html) {
+${defaultCSS}
 }` ;
 					workerSelf.activeDocument.body.prepend(stylesheet);
 				}
@@ -580,7 +627,7 @@ async function handleIncomingHTTPResponse(fromAddr, data)
 
 			if(pendingRequests[responseData.requestId])
 			{
-				pendingRequests[responseData.requestId](htmlContent);
+				pendingRequests[responseData.requestId]([htmlContent, responseData]);
 				delete pendingRequests[responseData.requestId];
 			}
 
@@ -631,7 +678,30 @@ async function navigate(address)
 
 	return new Promise(resolve =>
 	{
-		pendingRequests[requestId] = resolve;
+		pendingRequests[requestId] = (
+			/**
+			 *
+			 * @param {[string|ArrayBuffer, any]} param0
+			 */
+			async ([content, res]) =>
+			{
+
+				const local = new URL(url);
+				const domain = local.host.replace(/[^a-z0-9]/gi, '_');
+				const schema = Object.assign({}, workerSelf.DB_SCHEME, { key: domain });
+				await ensureDatabaseContainer(domain, schema);
+				await workerSelf.putRecord?.(domain, {
+					contents: new Uint8Array(0),
+					timestamp: new Date(),
+					mode: workerSelf.FS_FILE ?? (0o100000 | 0o666),
+					// size: typeof content === 'string' ? content.length : content.byteLength,
+					path: local.pathname.replace(/[^a-z0-9]/gi, '_'),
+					parent: local.pathname.substring(0, local.pathname.lastIndexOf('/'))
+
+				}, workerSelf.environmentRepository);
+
+				resolve([content, res]);
+			});
 	});
 }
 

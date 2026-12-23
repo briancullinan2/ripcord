@@ -10,7 +10,7 @@ import
 	, FS_FILE, getDatabaseMetadata, needsInstall
 	, putRecord, setupDatabase
 } from "./local";
-import { FileRecord } from './local.d';
+import { FileRecord, SchemaStoreConfig } from './local.d';
 import type { FileSystemWindow, LuminoLayoutWindow } from "./lumino.d";
 import { SettingsManager } from "./settings";
 
@@ -112,16 +112,16 @@ export class ServiceWorkerManager
 	/**
 	 * Micro-function: Handles structural creation, validation, and layout installation for IndexDB profiles
 	 */
-	public static async ensureDatabaseContainer(database: string): Promise<void>
+	public static async ensureDatabaseContainer(database: string, scheme: SchemaStoreConfig[] = DB_SCHEME): Promise<void>
 	{
 		const databases = await getDatabaseMetadata();
-		const shouldInstall = (await needsInstall(database, DB_SCHEME)).item3;
+		const shouldInstall = (await needsInstall(database, scheme)).item3;
 		const missing = databases.filter((d: any) => d.key === database).length === 0;
 
 		if(missing || shouldInstall)
 		{
 			await deleteOldDatabase(database);
-			await setupDatabase(database, DB_SCHEME);
+			await setupDatabase(database, scheme);
 		}
 	}
 
