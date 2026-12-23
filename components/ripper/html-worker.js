@@ -170,23 +170,23 @@ function createVirtualDOM(html, url = 'https://virtual.local/', preferredEngine 
 				{
 					const hrefMatch = attrs.match(/\bhref=["']([^"']+)["']/i);
 					const href = hrefMatch ? hrefMatch[1] : '';
-					return `<stylesheet src="${href}"></stylesheet>`;
+					return `<stylesheet style="display:none;" src="${href}"></stylesheet>`;
 				});
 				processedHtml = processedHtml.replace(/<link\b([^>]*\bhref=["'][^"']+["'][^>]*\brel=["']stylesheet["'][^>]*)>/gi, (match, attrs) =>
 				{
 					const hrefMatch = attrs.match(/\bhref=["']([^"']+)["']/i);
 					const href = hrefMatch ? hrefMatch[1] : '';
-					return `<stylesheet src="${href}"></stylesheet>`;
+					return `<stylesheet style="display:none;" src="${href}"></stylesheet>`;
 				});
 				processedHtml = processedHtml.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (match, attrs, content) =>
 				{
 					const srcMatch = attrs.match(/\bsrc=["']([^"']+)["']/i);
 					if(srcMatch)
 					{
-						return `<javascript src="${srcMatch[1]}"></javascript>`;
+						return `<javascript style="display:none;" src="${srcMatch[1]}"></javascript>`;
 					} else
 					{
-						return `<javascript>${content}</javascript>`;
+						return `<javascript style="display:none;">${content}</javascript>`;
 					}
 				});
 
@@ -353,8 +353,26 @@ workerSelf.onmessage = async (event) =>
 				const elements = workerSelf.extractAndTagElements?.(workerSelf.activeDocument);
 				for(const el of /** @type {HTMLScriptElement[]} */(elements?.script ?? []))
 				{
-					await navigate(el.src);
+					const content = await navigate(el.src);
+					if(el.tagName.toLowerCase() === 'stylesheet')
+					{
+						const stylesheet = workerSelf.activeDocument.createElement('style');
+						stylesheet.innerHTML = `
+@scope (.fb-main-html) {
+${content}
+}` ;
+						workerSelf.activeDocument.body.prepend(stylesheet);
+					}
 					// TODO: report browser files back to front end for network traffic monitor
+				}
+				for(const el of /** @type {HTMLStyleElement[]} */(Array.from(document.querySelectorAll('head style'))))
+				{
+					const stylesheet = workerSelf.activeDocument.createElement('style');
+					stylesheet.innerHTML = `
+@scope (.fb-main-html) {
+${el.innerHTML}
+}` ;
+					workerSelf.activeDocument.body.prepend(stylesheet);
 				}
 			}
 			// give the page time to settle

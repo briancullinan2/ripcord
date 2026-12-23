@@ -41,7 +41,7 @@
 		"tinymce": "^8.9.2",
 		"turndown": "^7.2.4",
 		"wasm-git": "^0.0.17",
-		"ws": "^8.22.0"
+		"ws": "^8.23.4"
 	},
 	"devDependencies": {
 		"@babel/preset-env": "^8.0.2",
