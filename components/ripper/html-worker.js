@@ -430,13 +430,19 @@ ${el.innerHTML}
 					workerSelf.activeDocument.body.prepend(stylesheet);
 				}
 				{
-					const defaultCSS = await (await fetch('/components/ripper/default.css')).text();
-					const stylesheet = workerSelf.activeDocument.createElement('style');
-					stylesheet.innerHTML = `;
+					try
+					{
+						const defaultCSS = await (await fetch('/components/ripper/default.css')).text();
+						const stylesheet = workerSelf.activeDocument.createElement('style');
+						stylesheet.innerHTML = `;
 @scope(.fb-main-html) {
 ${defaultCSS}
 } ` ;
-					workerSelf.activeDocument.body.prepend(stylesheet);
+						workerSelf.activeDocument.body.prepend(stylesheet);
+					} catch(e)
+					{
+						console.error(e);
+					}
 				}
 			}
 			// give the page time to settle
@@ -707,6 +713,7 @@ async function navigate(address)
 				const schema = [Object.assign({}, workerSelf.DB_SCHEME?.[0])];
 				schema[0].key = domain;
 				await ensureDatabaseContainer(workerSelf.environmentRepository ?? 'briancullinan2/ripcord', schema);
+				debugger;
 				await workerSelf.putRecord?.(domain, {
 					contents: typeof content === 'string' ? Uint8Array.from(content) : content,
 					timestamp: new Date(),
@@ -715,7 +722,7 @@ async function navigate(address)
 					path: local.pathname.replace(/[^a-z0-9]/gi, '_'),
 					parent: local.pathname.substring(0, local.pathname.lastIndexOf('/'))
 
-				}, workerSelf.environmentRepository);
+				}, workerSelf.environmentRepository ?? 'briancullinan2/ripcord');
 
 				resolve([content, res]);
 			});
@@ -738,4 +745,8 @@ function generateGUID()
 		const v = c === 'x' ? r : (r & 0x3) | 0x8;
 		return v.toString(16);
 	});
-};;
+}
+
+const scriptUrl = new URL(self.location.href);
+const initId = scriptUrl.searchParams.get("initId");
+workerSelf.postMessage({ requestId: initId, type: 'INIT_COMPLETE' });

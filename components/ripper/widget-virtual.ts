@@ -34,6 +34,8 @@ export class VirtualRendererManager
 
 	/** Active map tracking pending worker promises by request GUID */
 	private static pendingRequests = new Map<string, PendingRequest>();
+	static loading: unknown;
+	static isLoaded: boolean;
 
 	/**
 	 * Generates a standard RFC4122 v4 GUID
@@ -73,6 +75,9 @@ export class VirtualRendererManager
 			switch(type)
 			{
 				case 'INIT_COMPLETE':
+					managerSelf.VirtualRendererManager.isLoaded = true;
+					pending.resolve(undefined);
+					break;
 				case 'RENDER_COMPLETE':
 					managerSelf.VirtualRendererManager.isInitialized = true;
 					pending.resolve(event.data?.pdf ?? event.data?.bitmap ?? event.data?.html);
@@ -121,6 +126,18 @@ export class VirtualRendererManager
 	{
 		return new Promise(async (resolve, reject) =>
 		{
+			const initId = managerSelf.VirtualRendererManager.generateGUID();
+
+
+			if(!managerSelf.VirtualRendererManager.loading)
+			{
+				managerSelf.VirtualRendererManager.loading = new Promise((resolve, reject) =>
+				{
+					managerSelf.VirtualRendererManager.pendingRequests.set(initId, { resolve, reject });
+				});
+			}
+
+
 			const requestId = managerSelf.VirtualRendererManager.generateGUID();
 			const transferables: Transferable[] = [];
 
@@ -138,8 +155,7 @@ export class VirtualRendererManager
 				{
 					const workerPath = options.workerUrl || '/components/ripper/html-worker.js';
 					await managerSelf.fetchAndStore?.(workerPath);
-					managerSelf.VirtualRendererManager.worker = new Worker('/base' + workerPath + '?t=' + Date.now() + '&local-csp=true');
-
+					managerSelf.VirtualRendererManager.worker = new Worker(`/base${workerPath}?initId=${initId}&t=${Date.now()}&local-csp=true`);
 					managerSelf.VirtualRendererManager.worker.onmessage = (e) => managerSelf.VirtualRendererManager.handleWorkerMessage(e);
 					managerSelf.VirtualRendererManager.worker.onerror = (e) => managerSelf.VirtualRendererManager.handleWorkerError(e);
 				}
@@ -148,6 +164,8 @@ export class VirtualRendererManager
 					return reject(err);
 				}
 			}
+
+			await managerSelf.VirtualRendererManager.loading;
 
 			// Register request promise with GUID
 			managerSelf.VirtualRendererManager.pendingRequests.set(requestId, { resolve, reject });

@@ -85,44 +85,85 @@ async function getDatabaseMetadata()
 }
 
 localSelf.getDatabaseMetadata = getDatabaseMetadata;
-
 /**
- *
  * @param {string | null} dbName
  * @param {import('../bundle/local.d').SchemaStoreConfig[]} expectedStores
- * @returns
  */
 async function needsInstall(dbName, expectedStores)
 {
+	const resolvedName = dbName || DB_NAME;
+
 	return new Promise((resolve) =>
 	{
-		const request = indexedDB.open(dbName || DB_NAME);
+		let settled = false;
+		/** @param {any} payload */
+		const finish = (payload) =>
+		{
+			if(!settled)
+			{
+				settled = true;
+				resolve(payload);
+			}
+		};
+
+		let request;
+		try
+		{
+			request = indexedDB.open(resolvedName);
+		} catch(err)
+		{
+			console.error("indexedDB.open threw synchronously:", err);
+			return finish({
+				item1: resolvedName,
+				item2: DB_VERSION,
+				item3: true,
+				item4: expectedStores.map((s) => s.key),
+			});
+		}
+
+		request.onblocked = () =>
+		{
+			console.warn("IndexedDB open blocked by another connection:", resolvedName);
+		};
 
 		request.onsuccess = (event) =>
 		{
 			const db = /** @type {IDBOpenDBRequest} */ (event.target).result;
-			const existingStores = Array.from(db.objectStoreNames);
 
-			// Identify which expected stores are missing
-			const missingStores = expectedStores.filter(s => !existingStores.includes(s.key)).map(s => s.key);
+			// Release promptly if another context requests a version upgrade
+			db.onversionchange = () =>
+			{
+				db.close();
+			};
+
+			const existingStores = Array.from(db.objectStoreNames);
+			const missingStores = expectedStores
+				.filter((s) => !existingStores.includes(s.key))
+				.map((s) => s.key);
+			const version = db.version;
 
 			db.close();
-			return resolve({
-				item1: dbName,
-				item2: db.version,
+			finish({
+				item1: resolvedName,
+				item2: version,
 				item3: missingStores.length > 0,
-				item4: missingStores
+				item4: missingStores,
 			});
 		};
 
 		request.onerror = () =>
 		{
-			// If we can't even open it, mark as corrupted
-			console.error(request.error);
-			return resolve({ item1: dbName || DB_NAME, item2: DB_VERSION, item3: true, item4: expectedStores.map(s => s.key) });
+			console.error("IndexedDB open error:", request.error?.name, request.error?.message);
+			finish({
+				item1: resolvedName,
+				item2: DB_VERSION,
+				item3: true,
+				item4: expectedStores.map((s) => s.key),
+			});
 		};
 	});
 }
+
 
 localSelf.needsInstall = needsInstall;
 
