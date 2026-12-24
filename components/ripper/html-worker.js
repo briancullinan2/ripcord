@@ -4,7 +4,7 @@
 /* 0. SAFE DEPENDENCY IMPORTING WITH ISOLATED ERROR HANDLING                */
 /* ======================================================================== */
 
-/** @type {Worker & GlobalWorkerScope & HtmlWorkerSelf & import('../bundle/local.d').LocalWindow} */
+/** @type {Worker & GlobalWorkerScope & HtmlWorkerSelf & import('../bundle/local.d').LocalWindow & import('../bundle/github.d').GithubWindow} */
 const workerSelf = /** @type {any} */ (self);
 
 workerSelf.window = self;
@@ -32,7 +32,8 @@ function safeImportScript(scriptPath)
 }
 
 // Individually import dependencies so one failure doesn't halt execution
-const hasLocal = safeImportScript('/components/workers/local.js?t=' + Date.now()) || safeImportScript('https://cdn.jsdelivr.net/npm/happy-dom@13.3.0/dist/happy-dom.js');
+const hasLocal = safeImportScript('/components/workers/local.js?t=' + Date.now());
+const hasGithub = safeImportScript('/components/workers/github.js?t=' + Date.now());
 const hasHappyDOM = safeImportScript('/components/ripper/happydom.bundle.js?t=' + Date.now()) || safeImportScript('https://cdn.jsdelivr.net/npm/happy-dom@13.3.0/dist/happy-dom.js');
 const hasJSDOM = safeImportScript('/components/ripper/jsdom.bundle.js?t=' + Date.now()) || safeImportScript('https://cdn.jsdelivr.net/npm/jsdom@24.0.0/lib/jsdom.js');
 const hasJSPDF = safeImportScript('/components/ripper/jspdf.umd.min.js?t=' + Date.now()) || safeImportScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
@@ -358,8 +359,9 @@ workerSelf.onmessage = async (event) =>
 
 			const local = new URL(url);
 			const domain = local.host.replace(/[^a-z0-9]/gi, '_');
-			const schema = Object.assign({}, workerSelf.DB_SCHEME, { key: domain });
-			await ensureDatabaseContainer(domain, schema);
+			const schema = [Object.assign({}, workerSelf.DB_SCHEME?.[0])];
+			schema[0].key = domain;
+			await ensureDatabaseContainer(workerSelf.environmentRepository ?? 'briancullinan2/ripcord', schema);
 
 			if(canvas)
 			{
@@ -398,8 +400,23 @@ ${content}
 					}
 					else if(el.tagName.toLowerCase() === 'javascript')
 					{
+						const sha = await workerSelf.getGitShaBrowser?.(content);
+						const localPath = local.pathname.replace(/[^a-z0-9]/gi, '_') + '_' + sha?.substring(-8);
 						// TODO: save in IDB and import through service worker
 
+						debugger;
+						await workerSelf.putRecord?.(domain, {
+							contents: typeof content === 'string' ? Uint8Array.from(content) : content,
+							timestamp: new Date(),
+							mode: workerSelf.FS_FILE ?? (0o100000 | 0o666),
+							sha: sha,
+							// size: typeof content === 'string' ? content.length : content.byteLength,
+							path: localPath,
+							parent: local.pathname.substring(0, local.pathname.lastIndexOf('/'))
+
+						}, workerSelf.environmentRepository);
+
+						importScripts(`/base/${localPath}?t=${Date.now()}&local-csp=true`);
 					}
 					// TODO: report browser files back to front end for network traffic monitor
 				}
@@ -407,18 +424,18 @@ ${content}
 				{
 					const stylesheet = workerSelf.activeDocument.createElement('style');
 					stylesheet.innerHTML = `
-@scope (.fb-main-html) {
+@scope(.fb-main-html) {
 ${el.innerHTML}
-}` ;
+} ` ;
 					workerSelf.activeDocument.body.prepend(stylesheet);
 				}
 				{
 					const defaultCSS = await (await fetch('/components/ripper/default.css')).text();
 					const stylesheet = workerSelf.activeDocument.createElement('style');
-					stylesheet.innerHTML = `
-@scope (.fb-main-html) {
+					stylesheet.innerHTML = `;
+@scope(.fb-main-html) {
 ${defaultCSS}
-}` ;
+} ` ;
 					workerSelf.activeDocument.body.prepend(stylesheet);
 				}
 			}
@@ -597,7 +614,7 @@ async function handleIncomingHTTPResponse(fromAddr, data)
 			if(responseData.error)
 			{
 				console.error(
-					`Proxy Error [${responseData.code || 'ERR_PROXY'}]`,
+					`Proxy Error[${responseData.code ?? 'ERR_PROXY'}]`,
 					responseData.message || 'An error occurred while proxying the request.'
 				);
 				return;
@@ -611,8 +628,8 @@ async function handleIncomingHTTPResponse(fromAddr, data)
 			if(statusCode >= 400)
 			{
 				console.error(
-					`HTTP ${statusCode} ${responseData.statusText || 'Error'}`,
-					`Target URL: ${targetUrl}`
+					`HTTP ${statusCode} ${responseData.statusText ?? 'Error'} `,
+					`Target URL: ${targetUrl} `
 				);
 				return;
 			}
@@ -685,13 +702,13 @@ async function navigate(address)
 			 */
 			async ([content, res]) =>
 			{
-
 				const local = new URL(url);
 				const domain = local.host.replace(/[^a-z0-9]/gi, '_');
-				const schema = Object.assign({}, workerSelf.DB_SCHEME, { key: domain });
-				await ensureDatabaseContainer(domain, schema);
+				const schema = [Object.assign({}, workerSelf.DB_SCHEME?.[0])];
+				schema[0].key = domain;
+				await ensureDatabaseContainer(workerSelf.environmentRepository ?? 'briancullinan2/ripcord', schema);
 				await workerSelf.putRecord?.(domain, {
-					contents: new Uint8Array(0),
+					contents: typeof content === 'string' ? Uint8Array.from(content) : content,
 					timestamp: new Date(),
 					mode: workerSelf.FS_FILE ?? (0o100000 | 0o666),
 					// size: typeof content === 'string' ? content.length : content.byteLength,
@@ -721,4 +738,4 @@ function generateGUID()
 		const v = c === 'x' ? r : (r & 0x3) | 0x8;
 		return v.toString(16);
 	});
-}
+};;

@@ -55,7 +55,7 @@ export class ForumWidget extends widgetSelf.WithChangingWidget<ForumWidget, Foru
 		{
 			this.initialize = widgetSelf.preloadDependencies?.([
 				'/components/ripper/widget-virtual.ts',
-				'/components/rcon/websocket.ts',
+				'/components/proxy/websocket.ts',
 			])
 				.then(() =>
 					widgetSelf.WebSocketMonitor.initQ3Socks5Networking()

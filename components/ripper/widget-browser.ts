@@ -2,7 +2,7 @@ import { Widget } from '@lumino/widgets';
 import { Message } from '@lumino/messaging';
 import type { LuminoLayoutWindow } from '../bundle/lumino.d';
 import type { GlobalToolbarsWindow, LuminoMenuWindow, RepositorySettingsWindow } from '../bundle/menu.d';
-import type { ISocketMessage, WebSocketMonitor } from '../rcon/websocket';
+import type { ISocketMessage, WebSocketMonitor } from '../proxy/websocket';
 import type { SettingConfig } from '../bundle/settings';
 import type { VirtualRendererManager } from './widget-virtual';
 import type * as pdfjsLib from 'pdfjs-dist';
@@ -80,7 +80,7 @@ export class BrowserWidget extends Widget
 		{
 			this.initialize = widgetSelf.preloadDependencies?.([
 				'/components/ripper/widget-virtual.ts',
-				'/components/rcon/websocket.ts',
+				'/components/proxy/websocket.ts',
 			])
 				.then(() =>
 					widgetSelf.WebSocketMonitor.initQ3Socks5Networking()

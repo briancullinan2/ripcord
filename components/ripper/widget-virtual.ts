@@ -1,4 +1,5 @@
 import type { LuminoLayoutWindow } from "../bundle/lumino.d";
+import type { GlobalToolbarsWindow } from "../bundle/menu.d";
 
 export interface IRendererInitOptions
 {
@@ -22,7 +23,7 @@ interface PendingRequest<T = any>
 	reject: (reason?: any) => void;
 }
 
-const managerSelf: LuminoLayoutWindow & {
+const managerSelf: LuminoLayoutWindow & GlobalToolbarsWindow & {
 	VirtualRendererManager: typeof VirtualRendererManager;
 } = self as unknown as any;
 
@@ -150,12 +151,14 @@ export class VirtualRendererManager
 
 			// Register request promise with GUID
 			managerSelf.VirtualRendererManager.pendingRequests.set(requestId, { resolve, reject });
+			const database = managerSelf.settingsManager?.get('github', 'environmentRepository');
 
 			managerSelf.VirtualRendererManager.worker.postMessage(
 				{
 					type: 'INIT',
 					requestId,
 					payload: {
+						database: database,
 						height: options.height ?? options.canvasEl?.clientHeight,
 						width: options.width ?? options.canvasEl?.clientWidth,
 						html: options.html,
