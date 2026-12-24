@@ -139,7 +139,7 @@ export async function needsInstall(dbName: string | null, expectedStores: Schema
 
 localSelf.needsInstall = needsInstall;
 
-export async function setupDatabase(dbName: string, stores: SchemaStoreConfig[]): Promise<SetupDatabaseResult>
+export async function setupDatabase(dbName: string, stores: SchemaStoreConfig[], version?: number): Promise<SetupDatabaseResult>
 {
 	let created = false;
 	let error: string | null = null;
@@ -153,7 +153,7 @@ export async function setupDatabase(dbName: string, stores: SchemaStoreConfig[])
 
 	return new Promise((rs, rj) =>
 	{
-		const request = indexedDB.open(dbName || DB_NAME, DB_VERSION);
+		const request = indexedDB.open(dbName ?? DB_NAME, version ?? DB_VERSION);
 
 		request.onupgradeneeded = (event: any) =>
 		{

@@ -68,7 +68,7 @@ export interface DebounceToken
 export interface LocalWindow extends GlobalToolbars
 {
 	getDB?: (dbName: string | null, dbVersion?: number | null) => Promise<IDBDatabase>;
-	setupDatabase?: (dbName: string, stores: SchemaStoreConfig[]) => Promise<SetupDatabaseResult>;
+	setupDatabase?: (dbName: string, stores: SchemaStoreConfig[], version?: number) => Promise<SetupDatabaseResult>;
 	deleteOldDatabase?: (dbName: string | null = null) => Promise<boolean>;
 	needsInstall?: (dbName: string | null, expectedStores: SchemaStoreConfig[]) => Promise<InstallCheckResult>;
 	getDatabaseMetadata?: () => Promise<DatabaseMetadata[]>;
@@ -85,6 +85,7 @@ export interface LocalWindow extends GlobalToolbars
 	getRecord?: (storeName: string, record: string, dbName: string | null | undefined, dbVersion?: number, noBounce?: boolean) => Promise<FileRecord | null>;
 	readAll?: (dbName: string, callback?: (item: any) => void) => Promise<any[]>;
 	globToRegex?: (pattern: string, caseSensitive?: boolean) => RegExp;
+	deleteObjectStore?: (dbName: string, storeName: string, nextVersion?: number) => Prommise<void>;
 	deleteRecord?: (storeName: string, key: string, dbName: string | null) => Promise<boolean>;
 
 	debounceRecords?: (

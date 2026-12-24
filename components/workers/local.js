@@ -171,9 +171,10 @@ localSelf.needsInstall = needsInstall;
  *
  * @param {string | null} dbName
  * @param {import('../bundle/local.d').SchemaStoreConfig[]} stores
+ * @param {number} [version]
  * @returns
  */
-async function setupDatabase(dbName, stores)
+async function setupDatabase(dbName, stores, version)
 {
 	let created = false;
 	/** @type {string | null} */
@@ -186,7 +187,7 @@ async function setupDatabase(dbName, stores)
 	}
 	return new Promise((rs, rj) =>
 	{
-		const request = indexedDB.open(dbName || DB_NAME, DB_VERSION);
+		const request = indexedDB.open(dbName ?? DB_NAME, version ?? DB_VERSION);
 
 		request.onupgradeneeded = (event) =>
 		{
@@ -350,10 +351,11 @@ localSelf.putRecord = putRecord;
  * @param {string} storeName - The name of the object store.
  * @param {any} record - The key, query, or record payload to look up.
  * @param {string | null} [dbName=null] - Optional database name override.
+ * @param {number | undefined} [dbVersion]
  * @param {boolean} [noBounce=false] - Whether to bypass debouncing.
  * @returns {Promise<any>}
  */
-async function getRecord(storeName, record, dbName = null, dbVersion = 1, noBounce = false)
+async function getRecord(storeName, record, dbName = null, dbVersion = undefined, noBounce = false)
 {
 	return await debounceRecords(storeName, 'path', record, dbVersion, null, dbName, 'get', noBounce);
 }
@@ -525,9 +527,9 @@ localSelf.debounceRecords = debounceRecords;
  * @param {number} dbVersion
  * @returns
  */
-async function getRecordInternal(storeName, key, dbName = null, dbVersion = 1)
+async function getRecordInternal(storeName, key, dbName = null, dbVersion)
 {
-	const db = await getDB(dbName, dbVersion);
+	const db = await getDB(dbName, dbVersion ? dbVersion : false);
 	const tx = db.transaction(storeName, 'readonly');
 	const store = tx.objectStore(storeName);
 
@@ -764,3 +766,50 @@ function globToRegex(pattern, caseSensitive = false)
 }
 
 localSelf.globToRegex = globToRegex;
+
+/**
+ *
+ * @param {string} dbName
+ * @param {string} storeName
+ * @param {number} [nextVersion]
+ * @returns
+ */
+function deleteObjectStore(dbName, storeName, nextVersion)
+{
+	return new Promise((resolve, reject) =>
+	{
+		const request = indexedDB.open(dbName, nextVersion);
+
+		request.onblocked = () =>
+		{
+			reject(new Error(`Blocked while upgrading ${dbName} to v${nextVersion}. Close other connections.`));
+		};
+
+		request.onupgradeneeded = (event) =>
+		{
+			const db = /** @type {IDBOpenDBRequest} */ (event.target).result;
+			if(db.objectStoreNames.contains(storeName))
+			{
+				db.deleteObjectStore(storeName);
+			}
+		};
+
+		request.onsuccess =
+	/** @param {any} event */ (event) =>
+			{
+				const db = /** @type {IDBOpenDBRequest} */ (event.target).result;
+				const stillExists = db.objectStoreNames.contains(storeName);
+				db.close();
+				resolve(!stillExists);
+			};
+
+		request.onerror = () =>
+		{
+			reject(request.error ?? new Error(`Failed to open ${dbName}`));
+		};
+	});
+}
+
+
+localSelf.deleteObjectStore = deleteObjectStore;
+

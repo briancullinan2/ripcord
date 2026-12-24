@@ -121,13 +121,14 @@ workerSelf.WebSocketMonitor?.serverResponse.connect((_, args) => handleIncomingH
 async function ensureDatabaseContainer(database, scheme = workerSelf.DB_SCHEME ?? [])
 {
 	const databases = await workerSelf.getDatabaseMetadata?.();
-	const shouldInstall = (await workerSelf.needsInstall?.(database, scheme))?.item3;
+	const installResult = await workerSelf.needsInstall?.(database, scheme);
+	const shouldInstall = installResult?.item3;
 	const missing = databases?.filter((d) => d.key === database).length === 0;
 
 	if(missing || shouldInstall)
 	{
-		await workerSelf.deleteOldDatabase?.(database);
-		await workerSelf.setupDatabase?.(database, scheme);
+		await workerSelf.deleteObjectStore?.(database, scheme[0].key, (installResult?.item2 ?? 0) + 1);
+		await workerSelf.setupDatabase?.(database, scheme, (installResult?.item2 ?? 0) + 1);
 	}
 }
 
@@ -712,8 +713,8 @@ async function navigate(address)
 				const domain = local.host.replace(/[^a-z0-9]/gi, '_');
 				const schema = [Object.assign({}, workerSelf.DB_SCHEME?.[0])];
 				schema[0].key = domain;
-				await ensureDatabaseContainer(workerSelf.environmentRepository ?? 'briancullinan2/ripcord', schema);
 				debugger;
+				await ensureDatabaseContainer(workerSelf.environmentRepository ?? 'briancullinan2/ripcord', schema);
 				await workerSelf.putRecord?.(domain, {
 					contents: typeof content === 'string' ? Uint8Array.from(content) : content,
 					timestamp: new Date(),
