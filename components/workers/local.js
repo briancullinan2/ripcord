@@ -772,17 +772,25 @@ localSelf.globToRegex = globToRegex;
  * @param {string} dbName
  * @param {string} storeName
  * @param {number} [nextVersion]
+ * @param {boolean} [retry]
  * @returns
  */
-function deleteObjectStore(dbName, storeName, nextVersion)
+function deleteObjectStore(dbName, storeName, nextVersion, retry)
 {
-	return new Promise((resolve, reject) =>
+	return new Promise(async (resolve, reject) =>
 	{
 		const request = indexedDB.open(dbName, nextVersion);
 
-		request.onblocked = () =>
+		request.onblocked = async () =>
 		{
-			reject(new Error(`Blocked while upgrading ${dbName} to v${nextVersion}. Close other connections.`));
+			if(!retry)
+			{
+				await new Promise(resolve => setTimeout(resolve, 1000));
+				return deleteObjectStore(dbName, storeName, nextVersion, true);
+			} else
+			{
+				reject(new Error(`Blocked while upgrading ${dbName} to v${nextVersion}. Close other connections.`));
+			}
 		};
 
 		request.onupgradeneeded = (event) =>

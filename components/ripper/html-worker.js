@@ -128,7 +128,7 @@ async function ensureDatabaseContainer(database, scheme = workerSelf.DB_SCHEME ?
 	if(missing || shouldInstall)
 	{
 		await workerSelf.deleteObjectStore?.(database, scheme[0].key, (installResult?.item2 ?? 0) + 1);
-		await workerSelf.setupDatabase?.(database, scheme, (installResult?.item2 ?? 0) + 1);
+		await workerSelf.setupDatabase?.(database, scheme, (installResult?.item2 ?? 0) + 2);
 	}
 }
 
@@ -405,7 +405,6 @@ ${content}
 						const localPath = local.pathname.replace(/[^a-z0-9]/gi, '_') + '_' + sha?.substring(-8);
 						// TODO: save in IDB and import through service worker
 
-						debugger;
 						await workerSelf.putRecord?.(domain, {
 							contents: typeof content === 'string' ? Uint8Array.from(content) : content,
 							timestamp: new Date(),
